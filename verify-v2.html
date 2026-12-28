@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>MDGC 2.0｜跨域驗收</title><style>body{margin:8vh auto;padding:20px;max-width:680px;background:#101935;color:white;font:18px/1.7 system-ui}button,a{color:#87eaff}button{background:#213962;border:1px solid;padding:12px;border-radius:10px;font:inherit}pre{white-space:pre-wrap;color:#c9edff}button:disabled{opacity:.55}</style><a href="./">返回平台</a><h1>MDGC 2.0｜跨域驗收</h1><p>僅測試版號與固定測試收據，不會寫入正式成績。</p><button id="run">檢查版號</button><pre id="status" role="status"></pre><script>
+const url='https://script.google.com/macros/s/AKfycbw1TK3yF5eGyg7kJqhpcmBhUyv2mIQt0UlYW9_TPIc5gvEeucVhQBUWY-YSDvxt0Ru4sQ/exec',btn=document.getElementById('run'),out=document.getElementById('status'),nonce=location.hash.slice(1);
+if(nonce)btn.textContent='檢查版號與測試收據';
+async function request(action,body){const res=await fetch(url+(action?'?action='+action:''),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(45000),...(body?{method:'POST',body}: {})});if(!res.ok)throw Error('HTTP '+res.status);return res.json()}
+btn.onclick=async()=>{btn.disabled=true;out.textContent='';const line=s=>out.textContent+=s+'\n';try{
+const meta=await request('meta');if(!meta.ok||!meta.data.version)throw Error(meta.code);line('GET 版號成功 '+meta.data.version);
+if(!nonce)return;const at=Date.now(),body=JSON.stringify({type:'visit',at,started:at,seconds:0,features:1,nonce});
+const write=async()=>{const x=await request('',body);if(!x.ok||x.data.nonce!==nonce)throw Error(x.code);return x.data.duplicate};
+const a=await write();line(a?'首次送出已有收據':'首次送出已入列');const b=await write();if(!b)throw Error('重複收據異常');line('重送辨識成功');const blocked=await request('snapshot');if(blocked.code!=='FORBIDDEN')throw Error('權限範圍異常');line('快照存取已拒絕');
+}catch(e){line('失敗 '+e.message)}finally{btn.disabled=false}};
+</script></html>
