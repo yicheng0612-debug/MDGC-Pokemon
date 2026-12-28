@@ -430,7 +430,7 @@ function csv(s){
  if(v||row.length)rows.push([...row,v.trim()])
  return rows
 }
-const key=id=>String(id).normalize('NFKC').toLowerCase().trim().replace(/^0+(?=\d)/,'').replace(/aloal$/,'alola')
+const key=id=>String(id).normalize('NFKC').toLowerCase().trim().replace(/^0+(?=\d)/,'').replace(/aloal$/,'alola').replace(/^130ms$/,'130sm')
 const artMap=new Map(Object.entries(sourceData.art).map(([id,n])=>[key(id),'art/'+n+'.webp']))
 artMap.set('105alola','art/130.webp')
 let notice='',busy=false,search='',typePick='',missing=false
@@ -582,11 +582,8 @@ function optionsRaid(head=false){
  return db.dex.filter(m=>head||!m.pending).map(m=>'<option value="'+esc(monLabel(m))+'"></option>').join('')
 }
 function lookup(value,head=false){
- const pool=db.dex.filter(m=>head||!m.pending),v=value.trim()
- let m=pool.find(m=>monLabel(m)===v||key(m.id)===key(v.replace(/^#/,'')))
- if(m)return m
- let byName=pool.filter(m=>m.n===v)
- return byName.length===1?byName[0]:null
+ if(!mapsV2.length)indexV2()
+ return mapsV2[head?1:0].find(value)
 }
 function newRaid(index=-1){
  const opened=chiefText
@@ -1209,7 +1206,7 @@ function raw26(code){
  code=code25(code)
  if(code.startsWith('item:'))return '<img alt="" referrerpolicy="no-referrer" src="'+esc(thumb14(code.slice(5)))+'" onerror="this.parentElement.textContent=String.fromCodePoint(127873)">'
  if(code.startsWith('dex:')){
- const m=db.dex.find(x=>key(x.id)===key(code.slice(4))),url=m&&imageFor(m)
+ const m=mapsV2[1].byId.get(MDGC2.norm(code.slice(4))),url=m&&imageFor(m)
  const original=legacy25[ids25.indexOf(code.slice(4))]
  if(original&&(!url||code.endsWith('-shiny')))return '<img alt="" src="'+sprite24[original]+'">'
  if(url)return '<img alt="" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.parentElement.textContent=\'🎁\'">'
@@ -1270,7 +1267,7 @@ async function spin24(b,finish=false){
  if(!Number.isInteger(qty)||qty<1||qty>50){out.textContent='請填 1 至 50 的整數';stage.className='stage';b.disabled=draw24=false;return}
  if(!round){wins25.delete(machine);$('#wins25').textContent='抽選中…'}
  $('#count25').disabled=true
- track30(12);const chosen=rpc21('batch25',machine,JSON.stringify(list),qty,official35?admin12.token:'',round?.excluded||[]).then(id=>({id}),error=>({error}))
+ track30(12);const chosen=Promise.resolve().then(()=>MDGC2.draw(list,qty,round?.excluded)).then(id=>({id}),error=>({error}))
  try{
  const hatch=list[0][2][0]==='0';if(hatch){out.textContent='孵化中…';hatch29(stage,hero,slow)}await wait(slow?150:hatch?1540:820);if(!alive())return
  stage.className='stage roll';out.textContent='猜猜是誰？'
@@ -1410,7 +1407,7 @@ function navigation(){queueMicrotask(()=>{paint35();attach36()});
  let links=[[13,0,'扭蛋機管理'],[6,0,'賽程管理'],[5,4,'對戰紀錄管理'],[9,1,'隊伍管理'],[1,7,'團體戰管理'],[4,6,'頭目管理'],[2,2,'圖鑑管理'],[7,5,'屬性相剋倍率'],[11,4,"下載資料"],[10,4,'更新／同步']]
  $('nav').innerHTML=`<button class="row brand" onclick="if(!game)go(3)" aria-label="主選單" title="回到首頁"><span class="orb"></span><strong>MDGC寶可夢宇宙</strong></button>
  <div class="row navEnd"><div class="ratio18" role="group" aria-label="對戰畫面比例">${['16','21'].map(n=>'<button value="'+n+'" aria-pressed="'+(n===ratio18)+'" onclick="selectRatio18(this.value)">'+n+':9</button>').join('')}</div>${btn('對戰紀錄','go(5)',page===5?'navOn':'')}${page===0||page===1?btn('規則','rules()','rules18'):''}
- <button type="button" id="music35" aria-label="背景音樂" onclick="toggle35()"></button><details id="menu7"><summary class="gear33" aria-label="${adminOK()?'管理選單':'管理員登入'}" title="${adminOK()?'管理選單':'管理員登入'}" onclick="menu12(event)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="19.58,9.15 22.31,10.02 22.31,13.98 19.58,14.85 19.38,15.34 20.69,17.89 17.89,20.69 15.34,19.38 14.85,19.58 13.98,22.31 10.02,22.31 9.15,19.58 8.66,19.38 6.11,20.69 3.31,17.89 4.62,15.34 4.42,14.85 1.69,13.98 1.69,10.02 4.42,9.15 4.62,8.66 3.31,6.11 6.11,3.31 8.66,4.62 9.15,4.42 10.02,1.69 13.98,1.69 14.85,4.42 15.34,4.62 17.89,3.31 20.69,6.11 19.38,8.66"/><circle cx="12" cy="12" r="3.4"/></svg>${adminOK()?'<time id="clock13" title="管理權限剩餘時間">'+clock13()+'</time>':''}</summary><div>${adminOK()?groups38(links):btn('更新／同步','go(page)')+btn('管理員登入','signIn21()')}</div></details></div>`
+ <button type="button" id="music35" aria-label="背景音樂" onclick="toggle35()"></button><details id="menu7"><summary class="gear33" aria-label="${adminOK()?'管理選單':'管理員登入'}" title="${adminOK()?'管理選單':'管理員登入'}" onclick="menu12(event)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="19.58,9.15 22.31,10.02 22.31,13.98 19.58,14.85 19.38,15.34 20.69,17.89 17.89,20.69 15.34,19.38 14.85,19.58 13.98,22.31 10.02,22.31 9.15,19.58 8.66,19.38 6.11,20.69 3.31,17.89 4.62,15.34 4.42,14.85 1.69,13.98 1.69,10.02 4.42,9.15 4.62,8.66 3.31,6.11 6.11,3.31 8.66,4.62 9.15,4.42 10.02,1.69 13.98,1.69 14.85,4.42 15.34,4.62 17.89,3.31 20.69,6.11 19.38,8.66"/><circle cx="12" cy="12" r="3.4"/></svg>${adminOK()?'<time id="clock13" title="管理權限剩餘時間">'+clock13()+'</time>':''}</summary><div>${adminOK()?groups38(links):btn('更新／同步','sync()')+btn('管理員登入','signIn21()')}</div></details></div>`
 }
 function adminPage(id){
  if(!adminOK())return unlock12(()=>adminPage(id))
@@ -1516,6 +1513,7 @@ function recordRound(){
  let w=b.sum[0]===b.sum[1]?-1:+(b.sum[1]>b.sum[0]);b.winner=w
  if(w>=0&&++rec.score[w]>best/2){
  rec.winner=rec.names[w]
+ if(!game.sentV2){game.sentV2=true;summaryV2('match',{best:rec.best,score:rec.score.slice(),winner:w})}
  if(fixture)fixture.c.results[fixture.k]={winner:rec.winner,score:[...rec.score],id:rec.id}
  }
  }
@@ -1661,7 +1659,7 @@ function validSeason(z){
 
 function fans(i){
  const ids=i?['487ORIGIN','383a','006mx']:['003m','382a','009m']
- return '<div class="fan">'+ids.map(id=>db.dex.find(m=>m.id===id)).map((m,j)=>pic(m||db.dex[j],true)).join('')+'</div>'
+ return '<div class="fan">'+ids.map(id=>mapsV2[1].byId.get(MDGC2.norm(id))).map((m,j)=>pic(m||db.dex[j],true)).join('')+'</div>'
 }
 function selectScreen(){
  let last=g.picks[1-who];sel=null;search=typePick='';energy=null
@@ -1953,7 +1951,7 @@ function menu12(e){if(!adminOK()){e.preventDefault();signIn21();return}
  if($('#menu7').open){$('#menu7').open=false;return}
  $('#menu7').open=true
 }
-function signIn21(){window.location.assign('https://script.google.com/macros/s/AKfycbyi6tICwgagZbfM6lQWE8d9zelNZHtpqnNKsmRhTpcz06HQkTJQz1Ar7UgJa762P-Xo/exec?admin=1')}
+function signIn21(){if(MDGC_CONFIG.admin)location.assign(MDGC_CONFIG.admin);else alert('管理者請使用原站，測試站不寫入正式資料。')}
 function openCup12(){if(!adminOK())return unlock12(openCup12);go(6,createCup)}
 function confirmEdit12(title,message,apply){
  if(!adminOK())return unlock12(()=>confirmEdit12(title,message,apply))
@@ -2277,7 +2275,7 @@ const assets1=[]
 const folder14=[]
 const defaults14={"484m帕路奇亞_起源型態.png":"boss14-0.webp","483m帝牙盧卡_起源型態.png":"boss14-1.webp","487騎拉帝納s.png":"boss14-2.webp","487騎拉帝納.png":"boss14-3.webp","382蓋歐卡o.png":"boss14-4.webp","383固拉多o.png":"boss14-5.webp"}
 const clean14=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\.(png|webp|jpe?g)$/,'').replace(/[\s_()（）-]/g,'')
-const typeAliases14={ '382a':'382蓋歐卡o','383a':'383固拉多o','487origin':'487騎拉帝納s','484m':'484m帕路奇亞_起源型態','483m':'483m帝牙盧卡_起源型態','718all':'718基格爾德_完全體','718half':'718基格爾德50','6mx':'6m1超級噴火龍X','6my':'6m2超級噴火龍Y','130ms':'130ms超級暴鯉龍','130s':'130暴鯉龍s'}
+const typeAliases14={ '382a':'382蓋歐卡o','383a':'383固拉多o','487origin':'487騎拉帝納s','484m':'484m帕路奇亞_起源型態','483m':'483m帝牙盧卡_起源型態','718all':'718基格爾德_完全體','718half':'718基格爾德50','6mx':'6m1超級噴火龍X','6my':'6m2超級噴火龍Y','130sm':'130ms超級暴鯉龍','130s':'130暴鯉龍s'}
 const special14={'起源帕路奇亞':'484m','起源帝牙盧卡':'483m','起源騎拉帝納':'487origin','原始固拉多':'383a','原始蓋歐卡':'382a'}
 function manifest14(list){
  const files=new Map()
@@ -2296,8 +2294,7 @@ function card14(m){
 function head14(r){
  if(typeof r.source==='string'&&r.source.startsWith('boss:')){
  const id=r.source.slice(5)
- for(const f of heads14.values())if(f?.id===id)return f
- return null
+ return headByIdV2.get(id)||null
  }
  const name=clean14(r.n),code=key(r.id||String(r.source||'').replace(/^dex:/,''))
  const id=special14[name]||code
@@ -2305,16 +2302,9 @@ function head14(r){
  if(id==='15m'&&name==='超級大針鋒')return heads14.get(clean14('15m超級大針蜂'))
  const exact=heads14.get(clean14(id+name))
  if(exact)return exact
- const candidates=[]
- for(const [stem,file] of heads14){
- if(!file)continue
- const n=stem.match(/^\d+/)?.[0],body=stem.slice(n?.length||0)
- if(!n||!body)continue
- if(id&&id.match(/^\d+/)?.[0]!==key(n))continue
- if(id.endsWith('alola')&&!body.includes('阿羅拉'))continue
- if(body===name||body===name+'阿羅拉'&&id.endsWith('alola')||stem===id+name||body.replace(/^m\d?/,'')===name&&name.startsWith('超級'))candidates.push(file)
- }
- return candidates.length===1?candidates[0]:null
+ const number=id.match(/^\d+/)?.[0]
+ if(id&&!number)return null
+ return headByNameV2.get(JSON.stringify([id?number:'*',id.endsWith('alola'),name]))||null
 }
 function thumb14(id){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w640'}
 function url14(s){
@@ -2338,51 +2328,16 @@ function imageTag14(m,file,explicit,local,cls,lazy){
 async function next14(el){
  if(el.src.startsWith('blob:'))URL.revokeObjectURL(el.src)
  const id=el.dataset.drive
- if(drive14&&Date.now()<expiry14&&id&&el.src===thumb14(id)){
- el.dataset.drive=''
- try{
- const r=await driveFetch14('/'+id+'?alt=media')
- if(r.ok&&/^image\/(png|webp|jpeg)/i.test(r.headers.get('content-type'))){
- const blob=await r.blob()
- if(blob.size<8000000&&el.isConnected){el.src=URL.createObjectURL(blob);return}
- }
- }catch{}
- }
  const list=JSON.parse(el.dataset.rest)
  if(list.length){el.src=list.shift();el.dataset.rest=JSON.stringify(list);return}
- el.onerror=null;el.removeAttribute('src');el.alt='無法載入 '+el.alt
+ fallbackV2(el)
 }
 function raidArt(r){
  const file=head14(r),backup=file&&defaults14[file.n]
  const manual=goodImage12(r.art)?r.art:url14(r.source||'')
  return '<div class="portrait">'+imageTag14(r,file,manual,backup,'cutout',false)+'</div>'
 }
-function driveFetch14(path,folder){
- const headers={Authorization:'Bearer '+drive14}
- if(folder)headers['X-Goog-Drive-Resource-Keys']=folder.join('/')
- return fetch('https://www.googleapis.com/drive/v3/files'+path,{headers,cache:'no-store',signal:AbortSignal.timeout(18000)})
-}
-async function refresh14(only){
- if(!drive14||Date.now()>=expiry14)return
- const result=[]
- for(const folder of (only===1?[folder14[1]]:folder14)){
- const rows=[]
- let pageToken=''
- do{
- const q="'"+folder[0]+"' in parents and trashed = false and mimeType contains 'image/'"
- const u=new URLSearchParams({q,pageSize:'1000',fields:'nextPageToken,files(id,name)',...(pageToken?{pageToken}:{})})
- const response=await driveFetch14('?'+u,folder)
- if(!response.ok)throw Error('Drive 無法讀取，請確認已啟用 Drive API 及資料夾權限。')
- const data=await response.json()
- rows.push(...data.files.map(f=>[f.name,f.id]))
- pageToken=data.nextPageToken
- }while(pageToken)
- if(!rows.length)throw Error('Drive 資料夾沒有可用圖片')
- result.push(manifest14(rows))
- }
- if(only===1)heads14=result[0];else [cards14,heads14]=result
-}
-
+async function refresh14(){return}
 </script><script>
 let verified14=false,job14='',mismatch14=false,last14=sessionStore21.getItem('confirmed14')||'',fault14=false
 function busy14(label=''){
@@ -3009,20 +2964,7 @@ function parse9(values,rev){
 }
 
 </script><script>
-const apiFrame40=document.createElement('iframe'),pending40=new Map();let seq40=0,peer40,origin40;
-apiFrame40.hidden=true;apiFrame40.title='MDGC 玩家資料';apiFrame40.src='https://script.google.com/macros/s/AKfycbyi6tICwgagZbfM6lQWE8d9zelNZHtpqnNKsmRhTpcz06HQkTJQz1Ar7UgJa762P-Xo/exec?player=mdgc40';
-const ready40=new Promise((resolve,reject)=>{
- const timeout=setTimeout(()=>reject(Error('連線逾時，請重新整理或使用原站。')),45000);
- window.addEventListener('message',e=>{
- if(!e.data||e.data.channel!=='mdgc40'||!e.source||!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))return;
- if(e.data.ready&&!peer40){let frame=e.source;for(let i=0;i<5&&frame&&frame!==window;i++,frame=frame.parent){if(frame===apiFrame40.contentWindow){peer40=e.source;origin40=e.origin;clearTimeout(timeout);resolve();return}}return}
- if(e.source!==peer40||e.origin!==origin40)return;const {id,error,value}=e.data,cb=pending40.get(id);if(!cb)return;pending40.delete(id);clearTimeout(cb.timer);if(error)cb.reject(Error(error));else cb.resolve(value)
- })
-});document.body.append(apiFrame40);
-async function call40(method,args){await ready40;return new Promise((resolve,reject)=>{const id=++seq40,timer=setTimeout(()=>{pending40.delete(id);reject(Error('資料請求逾時，請稍後再試。'))},55000);pending40.set(id,{resolve,reject,timer});peer40.postMessage({channel:'mdgc40',id,method,args},origin40)})}
-const mediaReady40=call40('media40',[]).then(({media,lists})=>{if(media.length!==54)throw Error('素材版本已更新，請重整');cards14=manifest14(lists[0]);heads14=manifest14(lists[1]);['bgclash','bgarena','bgfield','bgstadium16','bgvortex'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,'url('+media[i]+')'));for(const map of [packaged21,sprite24,audio24])for(const k of Object.keys(map))if(/^ASSET40_/.test(map[k]))map[k]=media[+map[k].slice(8)]});
-async function rpc21(name,...args){if(name==='read21')return (await Promise.all([call40(name,args),mediaReady40]))[0];if(['visit30','sound35','batch25'].includes(name))return call40(name,args);throw Error('請於原站使用管理功能')}
-
+</script><script src="config.js"></script><script src="runtime.js"></script><script src="client.js"></script><script>
 let remote21,base21,loading21=false,editing21={},dirty21=false,problem21='',last21='',authTimer21
 const clone21=x=>JSON.parse(JSON.stringify(x))
 function persist21(){
@@ -3043,7 +2985,7 @@ function load21(data){
  const images=sheetMedia12(r.圖片)
  const obj=readEdits12(parse9([['v',1,JSON.stringify(data.state)]],'v'),r,images)
  chiefs=obj.chiefs;events4=obj.raids;season=obj.season;totals=obj.energy.totals
- db.teams=obj.teams;db.dex=rebuiltDex12(obj.custom,images);applyMatrix()
+ db.teams=obj.teams;db.dex=rebuiltDex12(obj.custom,images);indexV2();applyMatrix()
  activeRaid=Math.min(activeRaid,Math.max(0,events4.length-1));cupIndex=Math.min(cupIndex,Math.max(0,season.cups.length-1))
  persist21();blocked22=false;done22='';remote21=data;base21=tables21();editing21={};dirty21=false
  last21=new Date().toLocaleTimeString('zh-TW');problem21=''
@@ -3156,9 +3098,18 @@ function go(i,after){if(sending8)return exit22(()=>go(i,after));
  if([1,2,4,6,7,9,11].includes(i)&&!adminOK())return unlock12(()=>go(i,after))
  track21()
  if(dirty21)return exit22(()=>refresh21(i,after))
+ if(remote21&&!problem21){enter21(i);after?.();return}
  return refresh21(i,after)
 }
-function sync(){return go(page)}
+async function sync(){
+ if(game||draw24||loading21)return
+ try{
+  const d=await runtimeV2.read(true)
+  if(d.rev!==remote21?.rev){load21(d);enter21(page)}
+  last21=new Date().toLocaleTimeString('zh-TW');problem21=''
+ }catch(e){problem21=e.message}
+ status21()
+}
 function readBosses(el,auto){if(!auto)go(page)}
 function backupDialog(){review21()}
 function review21(next){if(sending8)return;clearTimeout(auto22);dlg.addEventListener('close',schedule22,{once:true});
@@ -3231,43 +3182,16 @@ function lock12(){
  clearTimeout(expiry12);admin12=null;verified14=false;access8='';dirty21=false
  dlg.close();if(game)navigation();else refresh21(3)
 }
-async function unlock12(done){
- if(game)return alert('請於對戰結束後登入管理。')
- pop('管理員登入','<p>驗證 Google 帳戶後會自動連線。</p><div id="auth21">準備中…</div>')
- clearInterval(authTimer21)
- try{
- const login=await rpc21('login21')
- if(login.native){
-   if(!dlg.open||!$('#auth21'))return
-   admin12=login;verified14=true;setTimeout(send30,0);access8='session';expires8=login.until
-   clearTimeout(expiry12);expiry12=setTimeout(lock12,login.until-Date.now())
-   dlg.close();await refresh21(page,()=>{restore21();done()});return
- }
- if(!$('#auth21'))return
- $('#auth21').innerHTML='<a target="_blank" rel="noopener" href="'+esc(login.url)+'">使用 Google 帳戶登入 ↗</a>'
- const end=Date.now()+300000
- let waiting=false
- authTimer21=setInterval(async()=>{
- if(!dlg.open||!$('#auth21')||Date.now()>end)return clearInterval(authTimer21)
- if(waiting)return
- waiting=true
- try{
- const s=await rpc21('finish21',login.ticket)
- if(!s||!dlg.open||!$('#auth21'))return
- clearInterval(authTimer21);admin12=s;verified14=true;setTimeout(send30,0);access8='session';expires8=s.until;expiry12=setTimeout(lock12,s.until-Date.now())
- dlg.close();await refresh21(page,()=>{restore21();done()})
- }catch(e){clearInterval(authTimer21);if($('#msg'))$('#msg').textContent=e.message}finally{waiting=false}
- },2500)
- }catch(e){if($('#msg'))$('#msg').textContent=e.message}
-}
+function unlock12(){return signIn21()}
 document.querySelector('main').insertAdjacentHTML('afterend','<div id="syncLine21">MDGC 寶可夢宇宙 V23 扭蛋機整合版 · <span id="bar21">正在讀取試算表…</span></div>')
 
 const labels30=['首頁','對戰準備','團體戰管理','圖鑑管理','頭目管理','對戰紀錄','賽程管理','屬性相剋','團體戰瀏覽','資料下載','扭蛋機','扭蛋機管理','抽選','獎池機率','對戰規則','隊伍管理','訪客紀錄','模擬傷害','貢獻排行']
-let group34=0;let ticket30='',mask30=1,elapsed30=0,mark30=document.hidden?null:performance.now(),busy30=false,again30=false,timer30
-function track30(i){if(!Number.isInteger(i)||i<0||i>=labels30.length||mask30&(1<<i))return;mask30|=1<<i;clearTimeout(timer30);timer30=setTimeout(send30,450)}
+let group34=0,mask30=1,elapsed30=0,mark30=document.hidden?null:performance.now(),start30=Date.now()
+function track30(i){if(Number.isInteger(i)&&i>=0&&i<labels30.length)mask30|=1<<i}
 function tick30(){const n=performance.now();if(mark30!==null)elapsed30+=Math.max(0,n-mark30);mark30=document.hidden?null:n}
-async function send30(){tick30();if(busy30){again30=true;return}busy30=true;const fresh=!ticket30;try{ticket30=await rpc21('visit30',ticket30,Math.floor(elapsed30/1000),mask30,adminOK()?admin12.token:null);if(fresh&&ticket30&&mask30!==1)again30=true}catch{}finally{busy30=false;if(again30){again30=false;setTimeout(send30,150)}}}
-document.addEventListener('visibilitychange',send30);addEventListener('pagehide',()=>{send30();mark30=null});addEventListener('pageshow',e=>{if(e.persisted)send30()});setInterval(()=>{if(!document.hidden)send30()},30000);send30()
+document.addEventListener('visibilitychange',tick30)
+addEventListener('pagehide',e=>{tick30();mark30=null;if(!e.persisted&&remote21)summaryV2('visit',{started:start30,seconds:Math.min(86400,Math.floor(elapsed30/1000)),features:mask30})})
+addEventListener('pageshow',e=>{if(e.persisted)tick30()})
 function drawStats30(data,span=7,offset=0){
  if(!adminOK()||!document.querySelector('#stats30'))return
  const day=t=>new Date(t+28800000).toISOString().slice(0,10),date=t=>new Date(t+28800000).toISOString().slice(0,19).replace('T',' '),dur=s=>Math.floor(s/60)+' 分 '+s%60+' 秒',days=Array.from({length:span},(_,i)=>day(data.now-(span-i-1)*86400000)),rows=data.rows.filter(r=>(r[4]??2)===group34&&day(r[0])>=days[0]),total=rows.reduce((s,r)=>s+r[2],0),freq=labels30.map((label,i)=>[label,rows.filter(r=>r[3]&(1<<i)).length]).filter(([l,n])=>n&&l!=='首頁').sort((a,b)=>b[1]-a[1]),counts=days.map(d=>rows.filter(r=>day(r[0])===d).length),peak=Math.max(1,...counts),pages=Math.max(1,Math.ceil(rows.length/10)),root=$('#stats30')
@@ -3278,8 +3202,6 @@ async function stats30(span=7){if(!adminOK())return;$('#menu7').open=false;track
 
 addEventListener('beforeunload',e=>{track21();if(edit24||pairing23||dirty21||sending8){e.preventDefault();e.returnValue=''}})
 addEventListener('input',e=>{if(e.target?.closest?.('.points14'))markDirty()})
-setInterval(()=>{if(!document.hidden&&!game&&!dlg.open&&[3,8,5].includes(page)&&!dirty21)refresh21(page,null,true)},60000)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)track21();else if(!game&&!dlg.open&&!dirty21&&[3,8,5].includes(page))refresh21(page,null,true)})
-refresh21(3)
-
+document.addEventListener('visibilitychange',()=>{if(document.hidden)track21()})
+startV2()
 </script></html>
