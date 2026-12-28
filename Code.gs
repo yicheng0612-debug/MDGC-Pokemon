@@ -1,5 +1,5 @@
 // Independent test deployment. Bind only to an empty sandbox spreadsheet.
-// Enable the advanced Sheets service. No externally callable admin functions.
+// Enable the advanced Sheets service. Owner RPCs require a verified session.
 function book_(){
  const id=PropertiesService.getScriptProperties().getProperty('SANDBOX_ID')
  if(!id)throw Error('CONFIG')
@@ -165,9 +165,20 @@ function mergeQueue_(){
  const n=Math.min(200,q.getLastRow()-cursor);if(n<=0)return 0
  const batch=q.getRange(cursor+1,1,n,3).getValues(),row=[cursor+n,visits,seconds,matches,blue,red],results=[]
  let state
+ const errors=[]
  for(const [key,at,raw] of batch){
-  const o=JSON.parse(raw),auth=o.type==='draw'||o.type==='raid',x=auth?officialCheck_(raw,at):validate_(raw,at)
-  if(key!==x.nonce)throw Error('KEY')
+  let x
+  try{
+   if(!Number.isSafeInteger(at)||at<1||typeof raw!=='string'||raw.length>512)throw Error('INVALID')
+   const o=JSON.parse(raw),auth=o?.type==='draw'||o?.type==='raid';x=auth?officialCheck_(raw,at):validate_(raw,at)
+   if(key!==x.nonce)throw Error('KEY')
+  }catch(e){
+   if(!(e instanceof SyntaxError)&&!['INVALID','KEY'].includes(e.message))throw e
+   const pos=cursor+results.length+1
+   errors.push({values:[{userEnteredValue:{numberValue:Date.now()}},{userEnteredValue:{stringValue:'INVALID_QUEUE_ROW_'+pos}}]})
+   results.push(['row_'+pos,JSON.stringify({status:'INVALID'})])
+   continue
+  }
   let result={status:'OK'}
   if(x.type==='visit'){row[1]++;row[2]+=x.seconds}
   else if(x.type==='match'){row[3]++;row[4+x.winner]++}
@@ -176,6 +187,7 @@ function mergeQueue_(){
  }
  function write(sheet,r,c,values){return {updateCells:{start:{sheetId:sheet.getSheetId(),rowIndex:r-1,columnIndex:c-1},rows:values.map(a=>({values:a.map(v=>({userEnteredValue:typeof v==='number'?{numberValue:v}:{stringValue:v}}))})),fields:'userEnteredValue'}}}
  const requests=[{addNamedRange:{namedRange:{name:'batch_cursor_'+cursor,range:{sheetId:s.getSheetId(),startRowIndex:0,endRowIndex:1,startColumnIndex:0,endColumnIndex:1}}}},write(s,1,1,[row])]
+ if(errors.length)requests.push({appendCells:{sheetId:b.getSheetByName('audit_log').getSheetId(),rows:errors,fields:'userEnteredValue'}})
  if(cursor+n>master.getMaxRows())requests.push({appendDimension:{sheetId:master.getSheetId(),dimension:'ROWS',length:cursor+n-master.getMaxRows()}})
  requests.push(write(master,cursor+1,7,results))
  if(state){const ranks=Object.entries(state.raids).map(([id,r])=>[id,r.ranking.map(p=>{const pct=Math.min(100,+p.pct.toFixed(9));return {...p,pct,count:(pct>=86?40:pct>=46?20:pct>=21?10:pct>=11?5:pct>=5?2:0)+(r.last===p.name?5:0)}}).sort((a,b)=>b.total-a.total)])

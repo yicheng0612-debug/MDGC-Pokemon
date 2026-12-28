@@ -59,7 +59,12 @@ const MDGC2 = (()=>{
      if(receipt?.nonce!==event.nonce)throw Error('回執不符')
      storage.removeItem(k)
      return true
-    }catch(err){if(err.permanent)break}
+    }catch(err){if(err.permanent){
+     storage.setItem(key+':rejected:'+event.nonce,JSON.stringify(event))
+     storage.removeItem(k)
+     console.warn('摘要遭拒，已隔離',event.nonce)
+     return false
+    }}
    }
    return false
   }
@@ -79,7 +84,7 @@ const MDGC2 = (()=>{
   }
   async function flush(){
    const keys=Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(k=>k?.startsWith(queue))
-   for(const k of keys){const ev=cached(k);if(ev&&k===queue+ev.nonce&&!await send(ev))break}
+   for(const k of keys){const ev=cached(k);if(ev&&k===queue+ev.nonce&&!await send(ev)&&storage.getItem(k))break}
   }
   return {read,send,flush}
  }

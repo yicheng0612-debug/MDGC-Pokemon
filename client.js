@@ -7,6 +7,11 @@ const staticJSON=async path=>{
  return r.json()
 }
 async function apiV2(action,value){
+ if(!MDGC_CONFIG.endpoint){
+  if(action==='meta')return {version:MDGC_CONFIG.previewVersion,snapshot_url:'snapshots/test.json'}
+  if(action==='music'&&typeof offlineTrack==='string')return offlineTrack
+  throw Error('離線試玩無法連線')
+ }
  const url=new URL(MDGC_CONFIG.endpoint)
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url.href))throw Error('服務網址無效')
  const options={credentials:'omit',signal:AbortSignal.timeout(30000),cache:'no-store'}
@@ -16,7 +21,7 @@ async function apiV2(action,value){
  if(!response.ok||!r.ok)throw Object.assign(Error(r.message||'無法讀取資料'),{permanent:r.code==='INVALID'})
  return r.data
 }
-const runtimeV2=MDGC2.create({api:apiV2,storage:localStorage,staticJSON,scope:MDGC_CONFIG.scope})
+const runtimeV2=MDGC2.create({api:apiV2,storage:MDGC_CONFIG.endpoint?localStorage:sessionStore21,staticJSON,scope:MDGC_CONFIG.scope})
 let mapsV2=[],manifestV2
 function indexV2(){
  mapsV2=[db.dex.filter(x=>!x.pending),db.dex].map(list=>{
@@ -55,15 +60,16 @@ async function rpc21(name,...args){
  throw Error('請使用管理站')
 }
 function summaryV2(type,fields,button){
+ if(!MDGC_CONFIG.endpoint)return Promise.resolve(false)
  const ev={nonce:crypto.randomUUID(),at:Date.now(),type,...fields}
  return runtimeV2.send(ev,button).catch(err=>console.error('無法保存摘要',err.message))
 }
 async function startV2(){
- if(!MDGC_CONFIG.endpoint){main.textContent='測試環境尚未連接，正式資料未變更。';return}
+ if(!MDGC_CONFIG.endpoint)main.textContent='正在準備離線試玩…'
  try{
   await Promise.all([assetsV2(),runtimeV2.read()])
   await refresh21(3)
-  if(!problem21){runtimeV2.flush().catch(console.warn);addEventListener('online',()=>runtimeV2.flush().catch(console.warn))}
+  if(MDGC_CONFIG.endpoint&&!problem21){runtimeV2.flush().catch(console.warn);addEventListener('online',()=>runtimeV2.flush().catch(console.warn))}
  }catch(err){main.textContent='連線失敗，請重新整理。';console.warn(err.message)}
 }
 const headByIdV2=new Map(),headByNameV2=new Map()
