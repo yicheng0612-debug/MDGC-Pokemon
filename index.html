@@ -2994,7 +2994,7 @@ function parse9(values,rev){
 }
 
 </script><script>
-</script><script>const MDGC_CONFIG={"endpoint": "https://script.google.com/macros/s/AKfycbznQJjORRihxwfL8zyyyCCrfA6ki0xHh_nCrhAqAaPr_uKuk6xgogAvotMYRZ3zpSPrKQ/exec", "scope": "mdgc-production-21"}</script><script>'use strict'
+</script><script>const MDGC_CONFIG={"endpoint": "https://script.google.com/macros/s/AKfycbyysXXzKIZehUPeZMTgyQWX6rdJM2bcnoTQHH0l15dqI5uTvOm9j3KBgOKnFI_iU5Z4ug/exec", "scope": "mdgc-production-21"}</script><script>'use strict'
 const MDGC2 = (()=>{
  const norm=x=>String(x??'').normalize('NFKC').trim().toLowerCase().replace(/^#/,'').replace(/^0+(?=\d)/,'').replace(/aloal$/,'alola').replace(/^130ms$/,'130sm').replace(/-shiny$/,'s')
  function index(list){
@@ -3206,7 +3206,7 @@ function loadIdentity21(){
  return gis21
 }
 async function adminPost21(request){
- const r=await fetch(MDGC_CONFIG.endpoint,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},signal:AbortSignal.timeout(45000),body:JSON.stringify(request),keepalive:request.op==='adminVisit'})
+ const r=await fetch(MDGC_CONFIG.endpoint,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},signal:AbortSignal.timeout(45000),body:JSON.stringify({...request,environment:'production21'}),keepalive:request.op==='adminVisit'})
  if(!r.ok)throw Error('服務暫時無法連線')
  const result=await r.json()
  if(!result.ok){
@@ -3226,7 +3226,7 @@ async function signIn21(done){
   if(!MDGC_CONFIG.endpoint)throw Error('離線試玩不開放管理權限')
   const [config]=await Promise.all([apiV2('loginConfig'),loadIdentity21()])
   if(!active())return
-  if(!config?.clientId)throw Error('請先設定 Google 驗證服務')
+  if(config?.environment!=='production21')throw Error('正式管理服務尚未啟用');if(!config?.clientId)throw Error('請先設定 Google 驗證服務')
   let attempt=0
   b.onclick=()=>{
   if(b.disabled||!active())return
