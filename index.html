@@ -3227,17 +3227,29 @@ async function signIn21(done){
   const [config]=await Promise.all([apiV2('loginConfig'),loadIdentity21()])
   if(!active())return
   if(!config?.clientId)throw Error('請先設定 Google 驗證服務')
-  const client=google.accounts.oauth2.initCodeClient({client_id:config.clientId,scope:'openid email',ux_mode:'popup',select_account:true,error_callback:failed,
+  let attempt=0
+  b.onclick=()=>{
+  if(b.disabled||!active())return
+  const ticket=++attempt
+  let waiting=true
+  function settle(){
+   if(!waiting||ticket!==attempt||!active())return false
+   waiting=false;clearTimeout(timer);return true
+  }
+  const timer=setTimeout(()=>{if(settle())failed(Error('等待 Google 授權逾時，請關閉舊視窗再試。'))},120000)
+  b.disabled=true;msg.textContent='等待 Google 驗證…'
+  try{
+  const client=google.accounts.oauth2.initCodeClient({client_id:config.clientId,scope:'openid email',ux_mode:'popup',select_account:true,error_callback:e=>{if(settle())failed(e)},
    callback:async result=>{
-    if(!active())return
+    if(!settle())return
     try{
      if(!result.code)throw Error('未完成 Google 驗證')
      msg.textContent='正在核對權限…'
      const auth=await adminPost21({op:'login',code:result.code,at:Date.now(),nonce:crypto.randomUUID()})
      if(!active())return
+     if(typeof auth?.token!=='string'||!auth.token.trim()||!Number.isFinite(auth.until)||auth.until<=Date.now())throw Error('登入回應無效')
      const data=await adminPost21({op:'read21',token:auth.token})
      if(!active())return
-     if(!auth?.token||!Number.isFinite(auth.until)||auth.until<=Date.now())throw Error('登入回應無效')
      rounds26.clear();wins25.clear();admin12=auth;private21=data;verified14=enabled9=true;access8='session';expires8=auth.until
      clearTimeout(expiry12);expiry12=setTimeout(clearOwner21,Math.max(0,auth.until-Date.now()))
      load21(structuredClone(data));dlg.close();enter21(page);restore21()
@@ -3245,7 +3257,9 @@ async function signIn21(done){
      replayOwner21().catch(console.warn)
     }catch(e){if(admin12)clearOwner21();else failed(e)}
    }})
-  b.onclick=()=>{b.disabled=true;msg.textContent='等待 Google 驗證…';try{client.requestCode()}catch(e){failed(e)}}
+  client.requestCode()
+  }catch(e){if(settle())failed(e)}
+  }
   b.disabled=false;msg.textContent='登入效期 30 分鐘，可隨時鎖定。'
  }catch(e){msg.textContent=e.message}
 }
