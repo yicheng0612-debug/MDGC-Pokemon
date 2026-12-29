@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>MDGC 寶可夢宇宙 2.0</title><style>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>MDGC 寶可夢宇宙 2.1</title><style>
 #menu7 .groups38 .lock39{display:block;border-top:1px solid #d7e3ef;padding-top:7px;margin:0}#menu7 .groups38 .lock39 button{text-align:center!important;background:#fff1ef;color:#972e29;border:1px solid #f0c8c5;border-radius:10px}
 dialog:has(#schedule39){width:min(880px,95vw)!important;max-width:96vw!important}#schedule39{color:#162e54;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#schedule39 select{width:100%;margin-top:6px}#schedule39 label{font-size:15px;font-weight:700}.rounds39{display:flex;gap:12px;overflow:auto;max-height:52dvh;padding:0 2px 12px;scroll-snap-type:x proximity}.rounds39 section{flex:1 0 232px;scroll-snap-align:start}.rounds39 h3{position:sticky;top:0;background:#18385f;color:white;font-size:16px;margin:0;padding:9px 14px;border-radius:10px}.rounds39 article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:12px;background:#f6f9ff;border:1px solid #d9e5f3;border-radius:12px;margin-top:8px;overflow-wrap:anywhere}.rounds39 em{font:700 13px system-ui;color:#586987}.rounds39 b,.rounds39 em{text-align:right}.rounds39 .winner,.rounds39 .past{color:#06745b;font-weight:800}.rounds39 .next{color:#ac4b03}
 button.sound39{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:24px;font:750 14px system-ui;padding:6px 12px;min-height:36px;color:#385070;background:#eef3f9;border:1px solid #b8c9db;white-space:nowrap;box-shadow:none}button.sound39[aria-pressed=true]{background:#d9f8eb;color:#075b4a;border-color:#6dcaad}.sound39:focus-visible,.arena16 input:focus-visible{outline:3px solid #ffcb43;outline-offset:2px}.strip16{flex-wrap:wrap;gap:5px 9px}
@@ -339,7 +339,36 @@ body[data-ratio] .arena16 .stat16{padding-block:.45%}
 @media(max-width:740px){.arena16 .name16 b,.arena16 .name16 strong,.arena16 .team16 b,.arena16 .team16 strong{font-size:14px}
 .arena16 .moves17,.arena16 .team16 label,.arena16 .score16 span,.arena16 .sub16,.arena16 .detail16{font-size:12px}
 .arena16 .court16{min-height:210px}.arena16 .team16{gap:3px}.arena16 .box16{padding:8px}.arena16 .hint16{font-size:11px}.arena16 .middle16 button.gold16{font-size:17px}}
-</style><header><nav></nav></header><main><section class="panel center" role="status"><h2>MDGC 寶可夢宇宙</h2><p>正在載入賽程、卡牌與團體戰資料…</p></section></main><dialog></dialog><script>
+</style><template id="intro21"><style>
+#sky21{position:fixed;inset:0;z-index:100000;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 52% 53%,#307fb0 0%,#174579 34%,#101e46 62%,#060d23 100%);color:#eefbff;font:500 15px/1.6 system-ui;pointer-events:none}
+#sky21 .moon{position:absolute;top:43%;left:50%;width:min(47vmin,440px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff 0,#d7fbff 45%,#86ddf1 100%);box-shadow:0 0 55px #9dfaff85,0 0 130px #6be8ff8f}
+#sky21 .moon:before,#sky21 .moon:after{content:"";position:absolute;inset:-7%;border:1px solid #adefff55;border-radius:50%}
+#sky21 .moon:after{inset:-19%;border-style:dashed;opacity:.4}
+#sky21 .stars{position:absolute;inset:-30%;background:radial-gradient(1px 1px at 10% 21%,#fff,transparent),radial-gradient(1.6px 1.6px at 74% 43%,#d8fdff,transparent),radial-gradient(1px 1px at 44% 83%,#fff,transparent);background-size:113px 73px,193px 131px,83px 109px;animation:air21 20s linear infinite}
+#sky21 .mist{position:absolute;inset:-50%;background:repeating-linear-gradient(-13deg,transparent 0 65px,#6ff7ff12 71px,transparent 74px 211px);animation:air21 5s linear infinite}
+#sky21 .bird{position:absolute;top:43%;left:50%;width:min(43vmin,370px);transform:translate(-50%,-50%) rotate(-10deg);animation:fly21 5.5s linear infinite;perspective:650px}
+#sky21 img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 7px #89ffff61);animation:bank21 2.4s ease-in-out infinite alternate}
+#sky21 .caption{position:absolute;top:75%;text-align:center;letter-spacing:.13em;text-shadow:0 2px 10px #001333}
+#sky21 strong{display:block;font-size:clamp(18px,3vmin,30px);letter-spacing:.15em}
+#sky21 small{display:block;margin:8px auto;color:#b9ecff}
+#sky21 .line{width:180px;margin:15px auto;height:2px;background:#ffffff27;overflow:hidden}
+#sky21 .line:before{content:"";display:block;width:55%;height:100%;background:linear-gradient(90deg,transparent,#adffff,transparent);animation:glide21 1.6s infinite ease-in-out}
+@keyframes glide21{from{transform:translateX(-100%)}to{transform:translateX(200%)}}
+@keyframes air21{to{transform:translate(113px,-73px)}}
+@keyframes bank21{from{transform:rotateY(-16deg) rotateX(12deg) rotate(-5deg)}to{transform:rotateY(18deg) rotateX(-12deg) rotate(6deg)}}
+@keyframes fly21{
+0%{transform:translate(-15%,-45%) rotate(-8deg) scale(.68)}
+26%{transform:translate(-80%,-52%) rotate(14deg) scale(.96)}
+48%{transform:translate(calc(-100% - 53vw),-106%) rotate(26deg) scale(1.38);opacity:1}
+49%,50%{opacity:0}
+50%{transform:translate(54vw,-120%) scale(.17)}
+52%{opacity:1}
+80%{transform:translate(48%,-78%) rotate(-18deg) scale(.43)}
+100%{transform:translate(-15%,-45%) rotate(-8deg) scale(.68)}}
+@media(prefers-reduced-motion:reduce){#sky21 * ,#sky21 .line:before{animation:none!important}}
+</style>
+<div id="sky21" role="status"><div class="stars"></div><div class="moon"></div><div class="mist"></div><div class="bird"><img alt="" src="data:image/webp;base64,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" onerror="this.hidden=true;console.warn('缺圖 249')"></div><div class="caption"><strong>MDGC 寶可夢宇宙</strong><small>正在載入圖鑑與賽程…</small><div class="line"></div></div></div>
+</template><header><nav></nav></header><main><section class="panel center" role="status"><h2>MDGC 寶可夢宇宙</h2><p>正在載入賽程、卡牌與團體戰資料…</p></section></main><dialog></dialog><script>
 const sourceData={"rows": [], "art": {"103": "126", "108": "133", "111": "136", "114": "139", "115": "140", "116": "142", "127": "153", "131": "162", "134": "165", "136": "167", "139": "170", "143": "174", "144": "176", "145": "177", "146": "178", "149": "181", "150": "182", "151": "183", "165": "197", "175": "207", "182": "214", "184": "216", "188": "220", "189": "221", "191": "223", "205": "237", "208": "240", "212": "244", "218": "250", "221": "253", "230": "263", "233": "266", "242": "275", "244": "277", "245": "278", "248": "281", "249": "283", "250": "284", "251": "285", "254": "288", "257": "292", "260": "296", "274": "311", "282": "319", "289": "327", "296": "334", "306": "345", "321": "362", "323": "364", "334": "376", "340": "383", "342": "385", "348": "391", "350": "393", "353": "396", "355": "399", "359": "403", "362": "406", "372": "417", "373": "418", "376": "422", "377": "424", "378": "425", "382": "431", "383": "433", "384": "435", "385": "437", "386": "438", "389": "441", "392": "444", "395": "447", "407": "459", "411": "463", "426": "478", "429": "481", "430": "482", "435": "487", "437": "489", "445": "497", "447": "500", "448": "501", "450": "504", "453": "507", "461": "516", "463": "518", "464": "519", "465": "520", "466": "521", "468": "523", "469": "524", "470": "525", "473": "528", "474": "529", "475": "530", "476": "531", "477": "532", "483": "538", "484": "539", "485": "540", "486": "541", "487": "542", "488": "544", "491": "547", "492": "548", "495": "558", "497": "560", "503": "566", "522": "585", "524": "587", "526": "589", "531": "594", "532": "595", "533": "596", "534": "597", "537": "600", "538": "601", "540": "603", "547": "610", "548": "611", "551": "614", "554": "617", "555": "618", "556": "619", "559": "622", "560": "623", "562": "625", "568": "631", "569": "632", "571": "634", "573": "636", "574": "637", "576": "639", "583": "646", "584": "647", "589": "655", "590": "656", "604": "672", "609": "677", "612": "680", "623": "691", "635": "703", "638": "706", "639": "707", "640": "708", "641": "709", "644": "712", "648": "716", "649": "718", "656": "725", "660": "729", "670": "739", "671": "740", "686": "756", "689": "759", "699": "769", "700": "770", "703": "773", "705": "775", "706": "776", "709": "779", "711": "781", "712": "782", "715": "785", "716": "786", "717": "787", "719": "791", "721": "793", "722": "794", "724": "796", "725": "797", "727": "799", "728": "800", "729": "801", "730": "802", "747": "825", "750": "828", "751": "829", "758": "836", "759": "837", "760": "838", "765": "843", "768": "846", "769": "847", "770": "848", "775": "853", "776": "854", "780": "858", "784": "862", "785": "863", "786": "864", "787": "865", "788": "866", "789": "867", "790": "868", "791": "869", "792": "870", "793": "871", "794": "872", "795": "873", "796": "874", "797": "875", "798": "876", "799": "877", "804": "884", "805": "885", "806": "886", "810": "890", "811": "891", "812": "892", "813": "893", "814": "894", "815": "895", "816": "896", "817": "897", "818": "898", "819": "899", "820": "900", "821": "901", "822": "902", "823": "903", "824": "904", "825": "905", "826": "906", "827": "907", "828": "908", "829": "909", "830": "910", "831": "911", "832": "912", "833": "913", "834": "914", "835": "915", "836": "916", "837": "917", "838": "918", "839": "919", "f1": "1", "f2": "2", "f3": "3", "f4": "4", "f5": "5", "f6": "6", "f7": "7", "003": "11", "003m": "12", "006": "15", "006mx": "16", "009m": "21", "010": "22", "011": "23", "015": "27", "015m": "28", "018": "31", "018m": "32", "026alola": "41", "038alola": "56", "059": "77", "065m": "83", "066": "84", "068": "86", "075": "95", "076alola": "98", "080": "102", "094": "116", "115m": "141", "130s": "159", "130m": "160", "130ms": "161", "229m": "262", "248m": "282", "254m": "289", "257m": "293", "282m": "320", "302m": "341", "306m": "346", "323m": "365", "334m": "377", "354m": "398", "373m": "419", "376m": "423", "380m": "428", "381m": "430", "382a": "432", "383a": "434", "384m": "436", "445m": "498", "448m": "502", "460m": "515", "487origin": "543", "586a": "649", "586b": "650", "586c": "651", "586d": "652", "592a": "658", "592b": "659", "593a": "660", "593b": "661", "648song": "717", "681a": "750", "681b": "751", "718half": "789", "718all": "790", "745c": "822", "746b": "824", "002": "new002", "001": "new001"}, "chart": {"\u683c\u9b252\u4e00\u822c": 1.5, "\u683c\u9b252\u683c\u9b25": 1, "\u683c\u9b252\u98db\u884c": 0.5, "\u683c\u9b252\u6bd2": 0.5, "\u683c\u9b252\u5730\u9762": 1, "\u683c\u9b252\u5ca9\u77f3": 1.5, "\u683c\u9b252\u87f2": 0.5, "\u683c\u9b252\u5e7d\u9748": 0.1, "\u683c\u9b252\u92fc": 1.5, "\u683c\u9b252\u706b": 1, "\u683c\u9b252\u6c34": 1, "\u683c\u9b252\u8349": 1, "\u683c\u9b252\u96fb": 1, "\u683c\u9b252\u8d85\u80fd\u529b": 0.5, "\u683c\u9b252\u51b0": 1.5, "\u683c\u9b252\u9f8d": 1, "\u683c\u9b252\u60e1": 1.5, "\u683c\u9b252\u5996\u7cbe": 0.5, "\u98db\u884c2\u4e00\u822c": 1, "\u98db\u884c2\u683c\u9b25": 1.5, "\u98db\u884c2\u98db\u884c": 1, "\u98db\u884c2\u6bd2": 1, "\u98db\u884c2\u5730\u9762": 1, "\u98db\u884c2\u5ca9\u77f3": 0.5, "\u98db\u884c2\u87f2": 1.5, "\u98db\u884c2\u5e7d\u9748": 1, "\u98db\u884c2\u92fc": 0.5, "\u98db\u884c2\u706b": 1, "\u98db\u884c2\u6c34": 1, "\u98db\u884c2\u8349": 1.5, "\u98db\u884c2\u96fb": 0.5, "\u98db\u884c2\u8d85\u80fd\u529b": 1, "\u98db\u884c2\u51b0": 1, "\u98db\u884c2\u9f8d": 1, "\u98db\u884c2\u60e1": 1, "\u98db\u884c2\u5996\u7cbe": 1, "\u6bd22\u4e00\u822c": 1, "\u6bd22\u683c\u9b25": 1, "\u6bd22\u98db\u884c": 1, "\u6bd22\u6bd2": 0.5, "\u6bd22\u5730\u9762": 0.5, "\u6bd22\u5ca9\u77f3": 0.5, "\u6bd22\u87f2": 1, "\u6bd22\u5e7d\u9748": 0.5, "\u6bd22\u92fc": 0.1, "\u6bd22\u706b": 1, "\u6bd22\u6c34": 1, "\u6bd22\u8349": 1.5, "\u6bd22\u96fb": 1, "\u6bd22\u8d85\u80fd\u529b": 1, "\u6bd22\u51b0": 1, "\u6bd22\u9f8d": 1, "\u6bd22\u60e1": 1, "\u6bd22\u5996\u7cbe": 1.5, "\u5730\u97622\u4e00\u822c": 1, "\u5730\u97622\u683c\u9b25": 1, "\u5730\u97622\u98db\u884c": 0.1, "\u5730\u97622\u6bd2": 1.5, "\u5730\u97622\u5730\u9762": 1, "\u5730\u97622\u5ca9\u77f3": 1.5, "\u5730\u97622\u87f2": 0.5, "\u5730\u97622\u5e7d\u9748": 1, "\u5730\u97622\u92fc": 1.5, "\u5730\u97622\u706b": 1.5, "\u5730\u97622\u6c34": 1, "\u5730\u97622\u8349": 0.5, "\u5730\u97622\u96fb": 1.5, "\u5730\u97622\u8d85\u80fd\u529b": 1, "\u5730\u97622\u51b0": 1, "\u5730\u97622\u9f8d": 1, "\u5730\u97622\u60e1": 1, "\u5730\u97622\u5996\u7cbe": 1, "\u5ca9\u77f32\u4e00\u822c": 1, "\u5ca9\u77f32\u683c\u9b25": 0.5, "\u5ca9\u77f32\u98db\u884c": 1.5, "\u5ca9\u77f32\u6bd2": 1, "\u5ca9\u77f32\u5730\u9762": 0.5, "\u5ca9\u77f32\u5ca9\u77f3": 1, "\u5ca9\u77f32\u87f2": 1.5, "\u5ca9\u77f32\u5e7d\u9748": 1, "\u5ca9\u77f32\u92fc": 0.5, "\u5ca9\u77f32\u706b": 1.5, "\u5ca9\u77f32\u6c34": 1, "\u5ca9\u77f32\u8349": 1, "\u5ca9\u77f32\u96fb": 1, "\u5ca9\u77f32\u8d85\u80fd\u529b": 1, "\u5ca9\u77f32\u51b0": 1.5, "\u5ca9\u77f32\u9f8d": 1, "\u5ca9\u77f32\u60e1": 1, "\u5ca9\u77f32\u5996\u7cbe": 1, "\u87f22\u4e00\u822c": 1, "\u87f22\u683c\u9b25": 0.5, "\u87f22\u98db\u884c": 0.5, "\u87f22\u6bd2": 0.5, "\u87f22\u5730\u9762": 1, "\u87f22\u5ca9\u77f3": 1, "\u87f22\u87f2": 1, "\u87f22\u5e7d\u9748": 0.5, "\u87f22\u92fc": 0.5, "\u87f22\u706b": 0.5, "\u87f22\u6c34": 1, "\u87f22\u8349": 1.5, "\u87f22\u96fb": 1, "\u87f22\u8d85\u80fd\u529b": 1.5, "\u87f22\u51b0": 1, "\u87f22\u9f8d": 1, "\u87f22\u60e1": 1.5, "\u87f22\u5996\u7cbe": 0.5, "\u5e7d\u97482\u4e00\u822c": 0.1, "\u5e7d\u97482\u683c\u9b25": 1, "\u5e7d\u97482\u98db\u884c": 1, "\u5e7d\u97482\u6bd2": 1, "\u5e7d\u97482\u5730\u9762": 1, "\u5e7d\u97482\u5ca9\u77f3": 1, "\u5e7d\u97482\u87f2": 1, "\u5e7d\u97482\u5e7d\u9748": 1.5, "\u5e7d\u97482\u92fc": 1, "\u5e7d\u97482\u706b": 1, "\u5e7d\u97482\u6c34": 1, "\u5e7d\u97482\u8349": 1, "\u5e7d\u97482\u96fb": 1, "\u5e7d\u97482\u8d85\u80fd\u529b": 1.5, "\u5e7d\u97482\u51b0": 1, "\u5e7d\u97482\u9f8d": 1, "\u5e7d\u97482\u60e1": 0.5, "\u5e7d\u97482\u5996\u7cbe": 1, "\u92fc2\u4e00\u822c": 1, "\u92fc2\u683c\u9b25": 1, "\u92fc2\u98db\u884c": 1, "\u92fc2\u6bd2": 1, "\u92fc2\u5730\u9762": 1, "\u92fc2\u5ca9\u77f3": 1.5, "\u92fc2\u87f2": 1, "\u92fc2\u5e7d\u9748": 1, "\u92fc2\u92fc": 0.5, "\u92fc2\u706b": 0.5, "\u92fc2\u6c34": 0.5, "\u92fc2\u8349": 1, "\u92fc2\u96fb": 0.5, "\u92fc2\u8d85\u80fd\u529b": 1, "\u92fc2\u51b0": 1.5, "\u92fc2\u9f8d": 1, "\u92fc2\u60e1": 1, "\u92fc2\u5996\u7cbe": 1.5, "\u706b2\u4e00\u822c": 1, "\u706b2\u683c\u9b25": 1, "\u706b2\u98db\u884c": 1, "\u706b2\u6bd2": 1, "\u706b2\u5730\u9762": 1, "\u706b2\u5ca9\u77f3": 0.5, "\u706b2\u87f2": 1.5, "\u706b2\u5e7d\u9748": 1, "\u706b2\u92fc": 1.5, "\u706b2\u706b": 0.5, "\u706b2\u6c34": 0.5, "\u706b2\u8349": 1.5, "\u706b2\u96fb": 1, "\u706b2\u8d85\u80fd\u529b": 1, "\u706b2\u51b0": 1.5, "\u706b2\u9f8d": 0.5, "\u706b2\u60e1": 1, "\u706b2\u5996\u7cbe": 1, "\u6c342\u4e00\u822c": 1, "\u6c342\u683c\u9b25": 1, "\u6c342\u98db\u884c": 1, "\u6c342\u6bd2": 1.5, "\u6c342\u5730\u9762": 1.5, "\u6c342\u5ca9\u77f3": 1.5, "\u6c342\u87f2": 1, "\u6c342\u5e7d\u9748": 1, "\u6c342\u92fc": 1, "\u6c342\u706b": 1.5, "\u6c342\u6c34": 0.5, "\u6c342\u8349": 0.5, "\u6c342\u96fb": 1, "\u6c342\u8d85\u80fd\u529b": 1, "\u6c342\u51b0": 1, "\u6c342\u9f8d": 0.5, "\u6c342\u60e1": 1, "\u6c342\u5996\u7cbe": 1, "\u83492\u4e00\u822c": 1, "\u83492\u683c\u9b25": 1, "\u83492\u98db\u884c": 0.5, "\u83492\u6bd2": 1.5, "\u83492\u5730\u9762": 1.5, "\u83492\u5ca9\u77f3": 1.5, "\u83492\u87f2": 0.5, "\u83492\u5e7d\u9748": 1, "\u83492\u92fc": 0.5, "\u83492\u706b": 0.5, "\u83492\u6c34": 1.5, "\u83492\u8349": 0.5, "\u83492\u96fb": 1, "\u83492\u8d85\u80fd\u529b": 1, "\u83492\u51b0": 1, "\u83492\u9f8d": 0.5, "\u83492\u60e1": 1, "\u83492\u5996\u7cbe": 1, "\u96fb2\u4e00\u822c": 1, "\u96fb2\u683c\u9b25": 1, "\u96fb2\u98db\u884c": 1.5, "\u96fb2\u6bd2": 1, "\u96fb2\u5730\u9762": 0.1, "\u96fb2\u5ca9\u77f3": 1, "\u96fb2\u87f2": 1, "\u96fb2\u5e7d\u9748": 1, "\u96fb2\u92fc": 1, "\u96fb2\u706b": 1, "\u96fb2\u6c34": 1.5, "\u96fb2\u8349": 0.5, "\u96fb2\u96fb": 0.5, "\u96fb2\u8d85\u80fd\u529b": 1, "\u96fb2\u51b0": 1, "\u96fb2\u9f8d": 0.5, "\u96fb2\u60e1": 1, "\u96fb2\u5996\u7cbe": 1, "\u8d85\u80fd\u529b2\u4e00\u822c": 1, "\u8d85\u80fd\u529b2\u683c\u9b25": 1.5, "\u8d85\u80fd\u529b2\u98db\u884c": 1, "\u8d85\u80fd\u529b2\u6bd2": 1, "\u8d85\u80fd\u529b2\u5730\u9762": 1, "\u8d85\u80fd\u529b2\u5ca9\u77f3": 1, "\u8d85\u80fd\u529b2\u87f2": 1, "\u8d85\u80fd\u529b2\u5e7d\u9748": 1, "\u8d85\u80fd\u529b2\u92fc": 0.5, "\u8d85\u80fd\u529b2\u706b": 1, "\u8d85\u80fd\u529b2\u6c34": 1, "\u8d85\u80fd\u529b2\u8349": 1, "\u8d85\u80fd\u529b2\u96fb": 1, "\u8d85\u80fd\u529b2\u8d85\u80fd\u529b": 0.5, "\u8d85\u80fd\u529b2\u51b0": 1, "\u8d85\u80fd\u529b2\u9f8d": 1, "\u8d85\u80fd\u529b2\u60e1": 0.1, "\u8d85\u80fd\u529b2\u5996\u7cbe": 1, "\u51b02\u4e00\u822c": 1, "\u51b02\u683c\u9b25": 1, "\u51b02\u98db\u884c": 1.5, "\u51b02\u6bd2": 1.5, "\u51b02\u5730\u9762": 1.5, "\u51b02\u5ca9\u77f3": 1, "\u51b02\u87f2": 1, "\u51b02\u5e7d\u9748": 1, "\u51b02\u92fc": 0.5, "\u51b02\u706b": 0.5, "\u51b02\u6c34": 0.5, "\u51b02\u8349": 1.5, "\u51b02\u96fb": 1, "\u51b02\u8d85\u80fd\u529b": 1, "\u51b02\u51b0": 0.5, "\u51b02\u9f8d": 1.5, "\u51b02\u60e1": 1, "\u51b02\u5996\u7cbe": 1, "\u9f8d2\u4e00\u822c": 1, "\u9f8d2\u683c\u9b25": 1, "\u9f8d2\u98db\u884c": 1, "\u9f8d2\u6bd2": 1, "\u9f8d2\u5730\u9762": 1, "\u9f8d2\u5ca9\u77f3": 1, "\u9f8d2\u87f2": 1, "\u9f8d2\u5e7d\u9748": 1, "\u9f8d2\u92fc": 0.5, "\u9f8d2\u706b": 1, "\u9f8d2\u6c34": 1, "\u9f8d2\u8349": 1, "\u9f8d2\u96fb": 1, "\u9f8d2\u8d85\u80fd\u529b": 1, "\u9f8d2\u51b0": 1, "\u9f8d2\u9f8d": 1.5, "\u9f8d2\u60e1": 1, "\u9f8d2\u5996\u7cbe": 0.1, "\u60e12\u4e00\u822c": 1, "\u60e12\u683c\u9b25": 1, "\u60e12\u98db\u884c": 1, "\u60e12\u6bd2": 1, "\u60e12\u5730\u9762": 1, "\u60e12\u5ca9\u77f3": 1, "\u60e12\u87f2": 1, "\u60e12\u5e7d\u9748": 1.5, "\u60e12\u92fc": 1, "\u60e12\u706b": 1, "\u60e12\u6c34": 1, "\u60e12\u8349": 1, "\u60e12\u96fb": 1, "\u60e12\u8d85\u80fd\u529b": 1.5, "\u60e12\u51b0": 1, "\u60e12\u9f8d": 0.5, "\u60e12\u60e1": 0.5, "\u60e12\u5996\u7cbe": 0.5, "\u5996\u7cbe2\u4e00\u822c": 1, "\u5996\u7cbe2\u683c\u9b25": 1.5, "\u5996\u7cbe2\u98db\u884c": 1, "\u5996\u7cbe2\u6bd2": 1, "\u5996\u7cbe2\u5730\u9762": 1, "\u5996\u7cbe2\u5ca9\u77f3": 1, "\u5996\u7cbe2\u87f2": 1, "\u5996\u7cbe2\u5e7d\u9748": 1, "\u5996\u7cbe2\u92fc": 0.5, "\u5996\u7cbe2\u706b": 0.5, "\u5996\u7cbe2\u6c34": 1, "\u5996\u7cbe2\u8349": 1, "\u5996\u7cbe2\u96fb": 1, "\u5996\u7cbe2\u8d85\u80fd\u529b": 1, "\u5996\u7cbe2\u51b0": 1, "\u5996\u7cbe2\u9f8d": 1.5, "\u5996\u7cbe2\u60e1": 1.5, "\u5996\u7cbe2\u5996\u7cbe": 1, "\u4e00\u822c2\u4e00\u822c": 1, "\u4e00\u822c2\u683c\u9b25": 1, "\u4e00\u822c2\u98db\u884c": 1, "\u4e00\u822c2\u6bd2": 1, "\u4e00\u822c2\u5730\u9762": 1, "\u4e00\u822c2\u5ca9\u77f3": 0.5, "\u4e00\u822c2\u87f2": 1, "\u4e00\u822c2\u5e7d\u9748": 0.1, "\u4e00\u822c2\u92fc": 0.5, "\u4e00\u822c2\u706b": 1, "\u4e00\u822c2\u6c34": 1, "\u4e00\u822c2\u8349": 1, "\u4e00\u822c2\u96fb": 1, "\u4e00\u822c2\u8d85\u80fd\u529b": 1, "\u4e00\u822c2\u51b0": 1, "\u4e00\u822c2\u9f8d": 1, "\u4e00\u822c2\u60e1": 1, "\u4e00\u822c2\u5996\u7cbe": 1}}
 </script><script>
 
@@ -456,10 +485,10 @@ function merge(rows,live){
 }
 function info(){return (busy?'連線中…':notice|| (db.checked?'已同步 '+new Date(db.checked).toLocaleString('zh-TW'):'內建圖鑑'))+'　·　'+db.dex.filter(x=>x.cloud).length+' 筆試算表資料　·　'+db.dex.filter(x=>imageFor(x)).length+' 張配圖　·　'+db.dex.filter(x=>!x.pending).length+' 隻可出戰'}
 function paintInfo(){document.querySelectorAll('.status').forEach(el=>el.textContent=info())}
-function keep(){return Promise.resolve()}function restore(){}function imageFor(m){const f=m&&card14(m);return f?thumb14(f.id):null}
+function keep(){return Promise.resolve()}function restore(){}function imageFor(m){if(m?.img&&goodImage12(m.img))return m.img;const f=m&&card14(m);return f?thumb14(f.id):null}
 function pic(m,large=false){
- const file=card14(m)
- return file?imageTag14(m,file,thumb14(file.id),null,'pic',!large):'<span class="noArt14">尚未配對</span>'
+ const file=card14(m),src=imageFor(m)
+ return src?imageTag14(m,file,src,null,'pic',!large):'<span class="noArt14">尚未配對</span>'
 }
 const colors='#737a85 #de4221 #2184ce #369435 #bc8500 #1799ad #ad3d32 #9846ae #a37133 #647ed0 #d34780 #769417 #947c4d #685b96 #574ab9 #453843 #527486 #c25699 #637489'.split(' ')
 function types(m){return [m.t,m.u].filter(t=>t&&t!=='無').map(t=>'<i style="--type:'+colors[T.indexOf(t)]+'">'+esc(t)+'</i>').join('')}
@@ -739,7 +768,7 @@ function originalsUI38(){
  function list(){const value=sel.value,q=filter.value.trim().toLowerCase(),found=rows.filter(r=>!q||r.join(' ').toLowerCase().includes(q));sel.replaceChildren(new Option('不帶入，自行填寫',''));if(value&&!found.some(r=>r[0]===value))sel.add(new Option(value,value));for(const [id,n,f,file] of found)sel.add(new Option(id+' · '+(n||file)+(f?'':'（多張原圖）'),id));sel.value=value;note.textContent='顯示 '+found.length+' / '+rows.length+' 個原圖編號'}
  filter.oninput=list
  sel.onchange=()=>{const r=rows.find(a=>a[0]===sel.value);img.hidden=true;sel.dispatchEvent(new Event('input',{bubbles:true}));if(!r)return;const m=lookup(r[0],true);if(m)fillChief();else $('#titleMon').value=r[1]||'';if(r[2]){img.src=originalURL38(r[2]);img.hidden=false;note.textContent=r[3]}else note.textContent='此編號有多張原圖，請自行配圖或上傳。'}
- const load=async()=>{try{note.textContent='正在讀取原圖資料夾…';rows=await rpc21('originals38',admin12.token);if(!sel.isConnected)return;list();filter.disabled=false;sel.disabled=false}catch{note.replaceChildren();const b=document.createElement('button');b.type='button';b.textContent='讀取失敗，重新載入編號';b.onclick=load;note.append(b)}};load();return ()=>rows.find(r=>r[0]===sel.value)
+ const load=async()=>{try{note.textContent='正在讀取原圖索引…';rows=await rpc21('originals38',admin12.token);if(!sel.isConnected)return;list();filter.disabled=false;sel.disabled=false}catch{note.replaceChildren();const b=document.createElement('button');b.type='button';b.textContent='讀取失敗，重新載入編號';b.onclick=load;note.append(b)}};load();return ()=>rows.find(r=>r[0]===sel.value)
 }
 function originalURL38(id){return 'https://lh3.googleusercontent.com/d/'+id+'=s700'}
 function chiefList(){
@@ -1262,7 +1291,7 @@ async function spin24(b,finish=false){
  stage.className='stage wind';out.textContent='啟動中…';hero.innerHTML=art24(['s0_0','s1_0','i7','i4','i0'][+list[0][2][0]])
  document.querySelectorAll('.prize24').forEach(x=>x.classList.remove('gWin'))
  play24('bell',.8)
- const official35=adminOK()&&list[0][2].length>1,round=rounds26.get(machine),remaining=round?round.left:+$('#count25').value,qty=finish?remaining:1
+ const tokenAtDraw=admin12?.token,official35=adminOK()&&list[0][2].length>1,round=rounds26.get(machine),remaining=round?round.left:+$('#count25').value,qty=finish?remaining:1
  $('#all26').disabled=true
  if(!Number.isInteger(qty)||qty<1||qty>50){out.textContent='請填 1 至 50 的整數';stage.className='stage';b.disabled=draw24=false;return}
  if(!round){wins25.delete(machine);$('#wins25').textContent='抽選中…'}
@@ -1281,6 +1310,7 @@ async function spin24(b,finish=false){
  const {id:batch,error}=await chosen;if(!alive())return
  if(error)throw error
  const id=batch.at(-1)
+ if(official35&&(!adminOK()||tokenAtDraw!==admin12.token))throw Error('管理登入已過期')
  if(official35)batch.forEach(i=>list[i][2]=list[i][2][0]+'z')
  const collected=(round?round.items:[]).concat(batch.map(i=>list[i]));wins25.set(machine,collected)
  const excluded=!official35&&list[0][2].length>1?[...(round?.excluded||[]),...batch]:[]
@@ -1293,7 +1323,7 @@ async function spin24(b,finish=false){
  const box=$('.gList');box.scrollTop=row.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop
  play24('complete',[1, .8,1.17,1.3,.93][+list[id][2][0]])
  }catch(e){if(alive()){$('#wins25').innerHTML=history25();stage.className='stage';hero.innerHTML=art24('i0');out.textContent=e.message||'抽選失敗';b.textContent='重新讀取';b.onclick=()=>go(10)}}
- finally{if(alive()){draw24=false;if(b.textContent==='重新讀取'){b.disabled=false;$('#all26').disabled=true;rounds26.delete(machine)}else controls26()}}
+ finally{if(alive()){draw24=false;if(b.textContent==='重新讀取'){b.disabled=false;$('#all26').disabled=true;rounds26.delete(machine)}else controls26();if(official35&&!rounds26.has(machine))markDirty()}}
 }
 function balance24(n){return Array.from({length:n},(_,i)=>Math.floor(10000/n)+(i<10000%n?1:0))}
 function form24(create){
@@ -1386,7 +1416,7 @@ async function manager36(){
  if(!adminOK())return;$('#menu7').open=false;const token=admin12.token
  pop('音樂管理','<div id="studio36"><div class="now36">目前的背景音樂<strong id="title36">讀取中…</strong></div><label>選擇新音樂<input type="file" accept="audio/mpeg,.mp3" id="file36" disabled></label><small>MP3，最大 8 MB。請使用可供網站公開播放的音樂。</small><audio controls id="sample36" hidden></audio><p role="status" id="note36">可先試聽。上傳後請按「套用至全站」才會更換歌曲。</p><div class="row between wrap"><button id="restore36" disabled>還原預設曲</button><button id="apply36" class="primary" disabled>上傳音樂</button></div></div>')
  const title=$('#title36'),file=$('#file36'),player=$('#sample36'),note=$('#note36'),restore=$('#restore36'),apply=$('#apply36');let meta,url,pending='',busy=false
- function buttons(){file.disabled=busy||!meta;restore.disabled=busy||!meta||meta.rev==='default';apply.disabled=busy||!meta||!url||player.readyState<1;apply.textContent=pending?'套用至全站':'上傳音樂'}
+ function buttons(){file.disabled=busy||!meta;restore.disabled=busy||!meta||meta.rev==='default';apply.disabled=busy||!meta||!url||player.readyState<1;apply.textContent=pending?'套用至全站':'確認音樂'}
  function resume(){preview36=false;if(want35)start35()}
  player.onplay=()=>{preview36=true;bg35.pause();paint35()};player.onpause=resume
  dlg.addEventListener('close',()=>{player.pause();if(url)URL.revokeObjectURL(url);resume()},{once:true})
@@ -1394,8 +1424,8 @@ async function manager36(){
  file.onchange=()=>{pending='';player.pause();if(url)URL.revokeObjectURL(url);url='';player.hidden=true;buttons();const f=file.files[0];if(!f)return;if(!/\.mp3$/i.test(f.name)||f.size>8388608||!f.size){note.textContent='請選擇 8 MB 以內的 MP3。';return}
  url=URL.createObjectURL(f);player.src=url;player.volume=vol36/100;player.hidden=false;note.textContent='正在檢查音樂…';player.onloadedmetadata=()=>{if(!Number.isFinite(player.duration)||player.duration<=0){url='';note.textContent='無法確認音樂長度。'}else note.textContent=f.name+' · '+Math.round(player.duration)+' 秒，可先試聽。';buttons()};player.onerror=()=>{note.textContent='無法播放，請改選 MP3。';url='';buttons()}}
  async function submit(reset){if(busy||!adminOK()||token!==admin12.token)return;if(reset&&!confirm('將全站音樂還原為 Hopeful Solutions？'))return;busy=true;buttons();try{
- if(!reset&&!pending){note.textContent='上傳與核對中，原曲仍可播放…';const f=file.files[0],s=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=()=>reject(Error('讀取失敗'));reader.readAsDataURL(f)});pending=await rpc21('stage36',token,meta.rev,f.name,s);note.textContent='已核對上傳內容。按「套用至全站」更新背景音樂。';return}
- note.textContent='正在更新…';meta=await rpc21('publish36',token,meta.rev,reset?'default':pending);pending='';title.textContent=meta.name;player.onpause=null;player.pause();player.onpause=resume;preview36=false;player.hidden=true;if(url)URL.revokeObjectURL(url);url='';file.value='';bg35.pause();bg35.removeAttribute('src');bg35.load();paint35();if(want35)start35();note.textContent='已更新。其他使用者重新整理網站後會聽到新曲。'
+ if(!reset&&!pending){note.textContent='正在本機核對檔案…';const f=file.files[0],s=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=()=>reject(Error('讀取失敗'));reader.readAsDataURL(f)});pending=await rpc21('stage36',token,meta.rev,f.name,s);note.textContent='本機音樂已準備好。按「套用至全站」更新背景音樂。';return}
+ note.textContent='正在更新…';meta=await rpc21('publish36',token,meta.rev,reset?'default':pending);pending='';title.textContent=meta.name;player.onpause=null;player.pause();player.onpause=resume;preview36=false;player.hidden=true;if(url)URL.revokeObjectURL(url);url='';file.value='';resume();note.textContent='已排入更新。排程完成後重新整理即可聽到新曲。'
  }catch(e){note.textContent=e.message||'更新失敗，請重試'}finally{busy=false;buttons()}}
  restore.onclick=()=>submit(true);apply.onclick=()=>submit(false)
 }
@@ -1405,14 +1435,14 @@ function decorate35(){const stage=document.getElementById('stage24');if(!stage)r
 function navigation(){queueMicrotask(()=>{paint35();attach36()});
  document.body.dataset.ratio=ratio18
  let links=[[13,0,'扭蛋機管理'],[6,0,'賽程管理'],[5,4,'對戰紀錄管理'],[9,1,'隊伍管理'],[1,7,'團體戰管理'],[4,6,'頭目管理'],[2,2,'圖鑑管理'],[7,5,'屬性相剋倍率'],[11,4,"下載資料"],[10,4,'更新／同步']]
- $('nav').innerHTML=`<button class="row brand" onclick="if(!game)go(3)" aria-label="主選單" title="回到首頁"><span class="orb"></span><strong>MDGC 寶可夢宇宙 2.0</strong></button>
+ $('nav').innerHTML=`<button class="row brand" onclick="if(!game)go(3)" aria-label="主選單" title="回到首頁"><span class="orb"></span><strong>MDGC 寶可夢宇宙 2.1</strong></button>
  <div class="row navEnd"><div class="ratio18" role="group" aria-label="對戰畫面比例">${['16','21'].map(n=>'<button value="'+n+'" aria-pressed="'+(n===ratio18)+'" onclick="selectRatio18(this.value)">'+n+':9</button>').join('')}</div>${btn('對戰紀錄','go(5)',page===5?'navOn':'')}${page===0||page===1?btn('規則','rules()','rules18'):''}
  <button type="button" id="music35" aria-label="背景音樂" onclick="toggle35()"></button><details id="menu7"><summary class="gear33" aria-label="${adminOK()?'管理選單':'管理員登入'}" title="${adminOK()?'管理選單':'管理員登入'}" onclick="menu12(event)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="19.58,9.15 22.31,10.02 22.31,13.98 19.58,14.85 19.38,15.34 20.69,17.89 17.89,20.69 15.34,19.38 14.85,19.58 13.98,22.31 10.02,22.31 9.15,19.58 8.66,19.38 6.11,20.69 3.31,17.89 4.62,15.34 4.42,14.85 1.69,13.98 1.69,10.02 4.42,9.15 4.62,8.66 3.31,6.11 6.11,3.31 8.66,4.62 9.15,4.42 10.02,1.69 13.98,1.69 14.85,4.42 15.34,4.62 17.89,3.31 20.69,6.11 19.38,8.66"/><circle cx="12" cy="12" r="3.4"/></svg>${adminOK()?'<time id="clock13" title="管理權限剩餘時間">'+clock13()+'</time>':''}</summary><div>${adminOK()?groups38(links):btn('更新／同步','sync()')+btn('管理員登入','signIn21()')}</div></details></div>`
 }
 function adminPage(id){
  if(!adminOK())return unlock12(()=>adminPage(id))
  $('#menu7').open=false
- if(id===13)return go(11);if(id===11){track30(9);return download8()}if(id===10){if(sending8)return;track21();return dirty21?review21():refresh21()}
+ if(id===13)return go(11);if(id===11){track30(9);return download8()}if(id===10){if(sending8)return;track21();return dirty21?review21():sync()}
  if(id===9){return go(0,teams)}
  go(id)
 }
@@ -1513,7 +1543,7 @@ function recordRound(){
  let w=b.sum[0]===b.sum[1]?-1:+(b.sum[1]>b.sum[0]);b.winner=w
  if(w>=0&&++rec.score[w]>best/2){
  rec.winner=rec.names[w]
- if(!game.sentV2){game.sentV2=true;summaryV2('match',{best:rec.best,score:rec.score.slice(),winner:w})}
+ if(!adminOK()&&!game.sentV2){game.sentV2=true;summaryV2('match',{best:rec.best,score:rec.score.slice(),winner:w})}
  if(fixture)fixture.c.results[fixture.k]={winner:rec.winner,score:[...rec.score],id:rec.id}
  }
  }
@@ -1951,7 +1981,6 @@ function menu12(e){if(!adminOK()){e.preventDefault();signIn21();return}
  if($('#menu7').open){$('#menu7').open=false;return}
  $('#menu7').open=true
 }
-function signIn21(){if(MDGC_CONFIG.admin)location.assign(MDGC_CONFIG.admin);else alert('管理者請使用原站，測試站不寫入正式資料。')}
 function openCup12(){if(!adminOK())return unlock12(openCup12);go(6,createCup)}
 function confirmEdit12(title,message,apply){
  if(!adminOK())return unlock12(()=>confirmEdit12(title,message,apply))
@@ -2210,7 +2239,7 @@ function clock13(){
 }
 setInterval(()=>{
  if(!admin12)return
- if(!adminOK())return lock12()
+ if(!adminOK())return clearOwner21()
  const c=$('#clock13');if(c)c.textContent=clock13()
  const gtimer=$('#playingClock13');if(gtimer)gtimer.textContent=clock13()
 },1000)
@@ -2240,7 +2269,7 @@ function review28(report,token){
 }
 async function pair23(button){
  if(!adminOK()||pairing23||loading21||sending8||dirty21)return alert('請等待同步完成或重新登入後再配對。')
- pairing23=true;button.disabled=true;button.textContent='正在掃描兩個資料夾…';main.inert=true
+ pairing23=true;button.disabled=true;button.textContent='正在核對預建的圖片索引…';main.inert=true
  try{
  const token=admin12.token,preview=await rpc21('preview28',token)
  if(!adminOK()||token!==admin12.token)return
@@ -2248,6 +2277,7 @@ async function pair23(button){
  if(!adminOK()||token!==admin12.token||dirty21||sending8)throw Error('請重新登入或完成同步後再試。')
  button.textContent='正在確認並更新…'
  const report=await rpc21('pairDrive23',token,preview.stamp)
+ if(report.queued){alert('圖片配對已排入更新，請於排程後核對。');return}
  if(!adminOK()||token!==admin12.token)return
  const fresh=await rpc21('read21',token)
  if(!adminOK()||token!==admin12.token||dirty21||sending8)return
@@ -2964,7 +2994,7 @@ function parse9(values,rev){
 }
 
 </script><script>
-</script><script>const MDGC_CONFIG={"endpoint": "https://script.google.com/macros/s/AKfycbznQJjORRihxwfL8zyyyCCrfA6ki0xHh_nCrhAqAaPr_uKuk6xgogAvotMYRZ3zpSPrKQ/exec", "admin": "https://script.google.com/macros/s/AKfycbyi6tICwgagZbfM6lQWE8d9zelNZHtpqnNKsmRhTpcz06HQkTJQz1Ar7UgJa762P-Xo/exec?admin=1", "scope": "mdgc-production-2"}</script><script>'use strict'
+</script><script>const MDGC_CONFIG={"endpoint": "https://script.google.com/macros/s/AKfycbyysXXzKIZehUPeZMTgyQWX6rdJM2bcnoTQHH0l15dqI5uTvOm9j3KBgOKnFI_iU5Z4ug/exec", "scope": "mdgc-production-2"}</script><script>'use strict'
 const MDGC2 = (()=>{
  const norm=x=>String(x??'').normalize('NFKC').trim().toLowerCase().replace(/^#/,'').replace(/^0+(?=\d)/,'').replace(/aloal$/,'alola').replace(/^130ms$/,'130sm').replace(/-shiny$/,'s')
  function index(list){
@@ -3057,25 +3087,7 @@ const MDGC2 = (()=>{
  return {create,draw,index,norm}
 })()
 if(typeof module!=='undefined')module.exports=MDGC2
-</script><script>let playServiceV2
-function loadTrackV2(){
- if(!playServiceV2)playServiceV2=(()=>{
-const apiFrame40=document.createElement('iframe'),pending40=new Map();let seq40=0,peer40,origin40;
-apiFrame40.hidden=true;apiFrame40.title='MDGC 玩家資料';apiFrame40.src='https://script.google.com/macros/s/AKfycbyi6tICwgagZbfM6lQWE8d9zelNZHtpqnNKsmRhTpcz06HQkTJQz1Ar7UgJa762P-Xo/exec?player=mdgc40';
-const ready40=new Promise((resolve,reject)=>{
- const timeout=setTimeout(()=>reject(Error('連線逾時，請重新整理或使用原站。')),45000);
- window.addEventListener('message',e=>{
- if(!e.data||e.data.channel!=='mdgc40'||!e.source||!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))return;
- if(e.data.ready&&!peer40){let frame=e.source;for(let i=0;i<5&&frame&&frame!==window;i++,frame=frame.parent){if(frame===apiFrame40.contentWindow){peer40=e.source;origin40=e.origin;clearTimeout(timeout);resolve();return}}return}
- if(e.source!==peer40||e.origin!==origin40)return;const {id,error,value}=e.data,cb=pending40.get(id);if(!cb)return;pending40.delete(id);clearTimeout(cb.timer);if(error)cb.reject(Error(error));else cb.resolve(value)
- })
-});document.body.append(apiFrame40);
-async function call40(method,args){await ready40;return new Promise((resolve,reject)=>{const id=++seq40,timer=setTimeout(()=>{pending40.delete(id);reject(Error('資料請求逾時，請稍後再試。'))},55000);pending40.set(id,{resolve,reject,timer});peer40.postMessage({channel:'mdgc40',id,method,args},origin40)})}
-
- return ()=>call40('sound35',[])})()
- return playServiceV2().catch(e=>{playServiceV2=null;throw e})
-}
-'use strict'
+</script><script>'use strict'
 const staticJSON=async path=>{
  const url=new URL(path,location.href)
  if(url.origin!==location.origin)throw Error('快照來源不符')
@@ -3129,12 +3141,13 @@ async function assetsV2(){
   document.documentElement.style.setProperty('--'+k,'url("'+media['ASSET40_'+i]+'")')
 }
 async function rpc21(name,...args){
+ if(name==='sound35')return apiV2('music')
+ if(name!=='read21'||args[0])return ownerRpc21(name,...args)
  if(name==='read21'){
   const data=await runtimeV2.read(Boolean(args[1]))
   return data.rev===args[1]?{unchanged:true}:data
  }
- if(name==='sound35')return loadTrackV2()
- throw Error('請使用管理站')
+
 }
 function summaryV2(type,fields,button){
  if(!MDGC_CONFIG.endpoint)return Promise.resolve(false)
@@ -3147,7 +3160,7 @@ async function startV2(){
   await Promise.all([assetsV2(),runtimeV2.read()])
   await refresh21(3)
   if(MDGC_CONFIG.endpoint&&!problem21){runtimeV2.flush().catch(console.warn);addEventListener('online',()=>runtimeV2.flush().catch(console.warn))}
- }catch(err){main.textContent='連線失敗，請重新整理。';const a=document.createElement('a');a.href=MDGC_CONFIG.admin.split('?')[0];a.textContent='開啟備用入口';main.append(a);console.warn(err.message)}
+ }catch(err){main.textContent='連線失敗，請重新整理。';console.warn(err.message)}
 }
 const headByIdV2=new Map(),headByNameV2=new Map()
 function indexHeadsV2(){
@@ -3168,6 +3181,183 @@ function indexHeadsV2(){
    }
   }
  }
+}
+</script><script>function showSky21(){
+ if(!MDGC_CONFIG.endpoint||typeof document.getElementById!=='function')return
+ try{if(localStorage.getItem('mdgc.flight.21')==='ready')return}catch{}
+ const template=document.getElementById('intro21')
+ if(!template?.content)return
+ document.body.append(template.content.cloneNode(true))
+}
+function endSky21(ok){
+ document.getElementById('sky21')?.remove?.()
+ if(ok)try{localStorage.setItem('mdgc.flight.21','ready')}catch{}
+}
+</script><script>'use strict'
+let gis21,private21,offeredTrack21,pendingRevision21,loginRun21=0
+const adminWrites21=new Set(['sync21','publish36','pairDrive23','adminVisit'])
+function loadIdentity21(){
+ if(!gis21)gis21=new Promise((resolve,reject)=>{
+  const s=document.createElement('script')
+  s.src='https://accounts.google.com/gsi/client';s.async=true
+  s.onload=resolve;s.onerror=()=>{gis21=null;reject(Error('Google 登入載入失敗，請重試'))}
+  document.head.append(s)
+ })
+ return gis21
+}
+async function adminPost21(request){
+ const r=await fetch(MDGC_CONFIG.endpoint,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},signal:AbortSignal.timeout(45000),body:JSON.stringify({...request,environment:'production21'}),keepalive:request.op==='adminVisit'})
+ if(!r.ok)throw Error('服務暫時無法連線')
+ const result=await r.json()
+ if(!result.ok){
+  if(result.code==='FORBIDDEN'&&request.token&&request.token===admin12?.token)clearOwner21()
+  throw Object.assign(Error(({FORBIDDEN:'此帳號未授權或登入已過期',STALE:'版本已更新，請重新核對',INVALID:'資料格式錯誤',CONFIG:'管理服務尚未設定'})[result.code]||result.message||'請稍後再試'),{permanent:!['SERVICE','BUSY'].includes(result.code)})
+ }
+ return result.data
+}
+async function signIn21(done){
+ if(loading21||sending8||game||draw24)return
+ const id=++loginRun21
+ pop('管理者登入','<section class="auth21"><p>請使用已授權的 Google 帳號。驗證完成後，會在這個頁面開啟管理選單。</p><button id="authGo21" class="primary" disabled>使用 Google 帳號登入</button><p id="authNote21" role="status">準備驗證…</p></section>')
+ const b=$('#authGo21'),msg=$('#authNote21')
+ const active=()=>id===loginRun21&&dlg.open&&b.isConnected
+ function failed(e){if(active()){b.disabled=false;msg.textContent=e.message||'未完成驗證，請重試'}}
+ try{
+  if(!MDGC_CONFIG.endpoint)throw Error('離線試玩不開放管理權限')
+  const [config]=await Promise.all([apiV2('loginConfig'),loadIdentity21()])
+  if(!active())return
+  if(config?.environment!=='production21')throw Error('正式管理服務尚未啟用');if(!config?.clientId)throw Error('請先設定 Google 驗證服務')
+  let attempt=0
+  b.onclick=()=>{
+  if(b.disabled||!active())return
+  const ticket=++attempt
+  let waiting=true
+  function settle(){
+   if(!waiting||ticket!==attempt||!active())return false
+   waiting=false;clearTimeout(timer);return true
+  }
+  const timer=setTimeout(()=>{if(settle())failed(Error('等待 Google 授權逾時，請關閉舊視窗再試。'))},120000)
+  b.disabled=true;msg.textContent='等待 Google 驗證…'
+  try{
+  const client=google.accounts.oauth2.initCodeClient({client_id:config.clientId,scope:'openid email',ux_mode:'popup',select_account:true,error_callback:e=>{if(settle())failed(e)},
+   callback:async result=>{
+    if(!settle())return
+    try{
+     if(!result.code)throw Error('未完成 Google 驗證')
+     msg.textContent='正在核對權限…'
+     const auth=await adminPost21({op:'login',code:result.code,at:Date.now(),nonce:crypto.randomUUID()})
+     if(!active())return
+     if(typeof auth?.token!=='string'||!auth.token.trim()||!Number.isFinite(auth.until)||auth.until<=Date.now())throw Error('登入回應無效')
+     const data=await adminPost21({op:'read21',token:auth.token})
+     if(!active())return
+     rounds26.clear();wins25.clear();admin12=auth;private21=data;verified14=enabled9=true;access8='session';expires8=auth.until
+     clearTimeout(expiry12);expiry12=setTimeout(clearOwner21,Math.max(0,auth.until-Date.now()))
+     load21(structuredClone(data));dlg.close();enter21(page);restore21()
+     if(typeof done==='function')done();else if($('#menu7'))$('#menu7').open=true
+     replayOwner21().catch(console.warn)
+    }catch(e){if(admin12)clearOwner21();else failed(e)}
+   }})
+  client.requestCode()
+  }catch(e){if(settle())failed(e)}
+  }
+  b.disabled=false;msg.textContent='登入效期 30 分鐘，可隨時鎖定。'
+ }catch(e){msg.textContent=e.message}
+}
+function clearOwner21(){
+ const s=admin12
+ if(!s)return
+ clearTimeout(auto22);clearTimeout(expiry12);loginRun21++
+ admin12=null;private21=null;pendingRevision21=null;offeredTrack21=null;verified14=enabled9=false;expires8=0;access8='';dirty21=false;blocked22=false
+ edit24=false;rounds26.clear();wins25.clear();sessionStore21.m.clear();dlg.close();dlg.replaceChildren()
+ for(const d of document.querySelectorAll('dialog'))if(d!==dlg)d.remove()
+ main.replaceChildren();$('nav').replaceChildren();remote21=base21=null
+ adminPost21({op:'logout21',token:s.token}).catch(()=>{})
+ const reset=()=>{if(admin12)return;if(loading21||sending8||pairing23){setTimeout(reset,100);return}refresh21(3)}
+ reset()
+}
+const adminPrefix21='mdgc2:owner:pending_queue:'
+async function queueOwner21(op,args,nonce=crypto.randomUUID(),at=Date.now()){
+ if(!adminOK())throw Error('請先登入')
+ const s=admin12,k=adminPrefix21+nonce,body={op,args,nonce,at}
+ if(op!=='adminVisit'){
+  try{sessionStorage.setItem(k,JSON.stringify(body))}
+  catch(e){if(op!=='publish36')throw Error('草稿空間不足，請先匯出資料')}
+ }
+ for(let i=0;i<=3;i++){
+  if(i)await new Promise(r=>setTimeout(r,1000*2**(i-1)))
+  if(!adminOK()||s!==admin12)break
+  try{
+   const ack=await adminPost21({...body,token:s.token})
+   if(ack?.nonce!==nonce)throw Error('回執不符')
+   sessionStorage.removeItem(k)
+   if(s!==admin12)throw Error('管理已鎖定')
+   return ack
+  }catch(e){if(e.permanent){sessionStorage.removeItem(k);throw e}}
+ }
+ throw Error('未收到回執，請保留分頁並重新登入補送')
+}
+async function replayOwner21(){
+ for(const k of Object.keys(sessionStorage).filter(k=>k.startsWith(adminPrefix21))){
+  const r=JSON.parse(sessionStorage.getItem(k))
+  if(k===adminPrefix21+r.nonce&&adminWrites21.has(r.op))await queueOwner21(r.op,r.args,r.nonce,r.at)
+ }
+}
+async function ownerRpc21(op,token,...args){
+ if(!adminOK()||token!==admin12.token)throw Error('請重新登入')
+ if(op==='read21'&&private21&&pendingRevision21)return structuredClone(private21)
+ if(op==='stage36'){
+  const [base,name,bytes]=args
+  if(!/\.mp3$/i.test(name)||bytes.length>11184812)throw Error('檔案不符')
+  offeredTrack21={base,name,bytes};return 'local'
+ }
+ if(op==='publish36'){
+  const [base,id]=args,track=id==='default'?null:offeredTrack21
+  if(id!=='default'&&(!track||track.base!==base))throw Error('請重新選擇音樂')
+  const receipt=await queueOwner21(op,[base,track]);offeredTrack21=null
+  return {name:(track?.name||'Hopeful Solutions')+'（排程中）',rev:receipt.nonce}
+ }
+ if(op==='sync21'){
+  const [base,changes,state]=args
+  const parsed=JSON.parse(state)
+  const diff=Object.fromEntries(Object.entries(parsed).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(private21.state[k])))
+  const receipt=await queueOwner21(op,[base,changes,diff])
+  const version=receipt.nonce.replaceAll('-','')
+  if(!private21||token!==admin12?.token)throw Error('工作階段已結束')
+  for(const [tab,rows] of Object.entries(changes)){
+   if(['寶可夢圖鑑','圖鑑_圖片索引'].includes(tab))for(const [i,row] of rows)private21.rows[tab][i-1]=row
+   else private21.rows[tab]=rows
+  }
+  private21.state=parsed;private21.rev=private21.version=version;pendingRevision21=version
+  return version
+ }
+ if(op==='pairDrive23'){
+  if(!private21||pendingRevision21)throw Error('請待排程完成再配對')
+  const receipt=await queueOwner21(op,[private21.rev,args[0]])
+  pendingRevision21=receipt.nonce.replaceAll('-','')
+  return {queued:true}
+ }
+ const data=await adminPost21({op,token,args})
+ if(token!==admin12?.token)throw Error('工作階段已結束')
+ if(op==='read21'&&!data.unchanged)private21=structuredClone(data)
+ return data
+}
+function recordVisit21(fields){
+ if(adminOK())return queueOwner21('adminVisit',[fields]).catch(()=>{})
+ return summaryV2('visit',fields)
+}
+async function verifyPending21(){
+ if(!adminOK()||sending8||dirty21)return
+ const token=admin12.token
+ const d=await adminPost21({op:'read21',token,args:[pendingRevision21||remote21.rev]})
+ if(token!==admin12?.token||!adminOK())return
+ if(d.unchanged){if(pendingRevision21&&private21.rev!==pendingRevision21){
+  const fresh=await adminPost21({op:'read21',token})
+  if(token!==admin12?.token||!adminOK())return
+  private21=structuredClone(fresh);load21(fresh);enter21(page)
+ }
+ pendingRevision21=null;problem21='';done22='已核對雲端版本';return}
+ if(pendingRevision21){problem21='雲端版號不同，請在排程完成後核對，勿重複操作。';return}
+ private21=structuredClone(d);load21(d);enter21(page)
 }
 </script><script>
 let remote21,base21,loading21=false,editing21={},dirty21=false,problem21='',last21='',authTimer21
@@ -3231,7 +3421,7 @@ function exit22(next){
  if(confirm('尚有變更未同步，立即同步並在完成後離開？'))push21(next,true)
 }
 function track21(){
- if(!adminOK()||!base21||(loading21&&main.inert))return
+ if(!adminOK()||!base21||(loading21&&main.inert)||game||draw24||(page===10&&rounds26.has(active24)))return
  const {notes}=changes21()
  dirty21=sending8||!!notes.length;schedule22()
  try{
@@ -3286,16 +3476,17 @@ async function refresh21(i=page,after,quiet=false){
  if(pairing23||loading21||sending8)return
  loading21=true;main.inert=!quiet;if(!quiet&&$('#bar21'))$('#bar21').textContent='正在更新…'
  try{
- const data=await rpc21('read21',adminOK()?admin12.token:'',quiet&&!problem21?remote21?.rev||'':'');if(data.unchanged)return
+ const identity=adminOK()?admin12.token:'';const data=await rpc21('read21',identity,quiet&&!problem21?remote21?.rev||'':'');if(data.unchanged||identity!==(adminOK()?admin12.token:''))return
  if(quiet&&(sending8||dirty21||game||dlg.open||page!==i||(!problem21&&data.rev===remote21?.rev)))return
  load21(data);enter21(i);after?.()
  }catch(err){
  problem21=err.message||'資料格式無效，請檢查雲端存檔'
- if(quiet)return;main.innerHTML='<section class="panel"><h2>無法確認最新資料</h2><p>'+esc(problem21)+'</p>'+btn('重新連線','location.reload()')+' <a href="https://script.google.com/macros/s/AKfycbyi6tICwgagZbfM6lQWE8d9zelNZHtpqnNKsmRhTpcz06HQkTJQz1Ar7UgJa762P-Xo/exec">開啟原站</a></section>'
+ if(quiet)return;main.innerHTML='<section class="panel"><h2>無法確認最新資料</h2><p>'+esc(problem21)+'</p>'+btn('重新連線','location.reload()')+'</section>'
  }finally{loading21=false;main.inert=false;status21()}
 }
 function go(i,after){if(sending8)return exit22(()=>go(i,after));
  if(draw24&&page===10)return
+ if(page===10&&rounds26.has(active24)&&adminOK()){if(!confirm('結束本輪並保留已抽出的結果？'))return;rounds26.delete(active24)}
  if(edit24&&page===11){if(!confirm('獎池尚未儲存，確定離開？'))return;edit24=false}
 
  if(pairing23||loading21||sending8)return
@@ -3303,12 +3494,13 @@ function go(i,after){if(sending8)return exit22(()=>go(i,after));
  if([1,2,4,6,7,9,11].includes(i)&&!adminOK())return unlock12(()=>go(i,after))
  track21()
  if(dirty21)return exit22(()=>refresh21(i,after))
- if(remote21&&!problem21){enter21(i);after?.();return}
+ if(remote21&&!problem21){enter21(i);after?.();if(adminOK()&&!game)markDirty();return}
  return refresh21(i,after)
 }
 async function sync(){
- if(game||draw24||loading21)return
+ if(game||draw24||loading21||sending8||dirty21||edit24)return
  try{
+  if(adminOK()){await verifyPending21();status21();return}
   const d=await runtimeV2.read(true)
   if(d.rev!==remote21?.rev){load21(d);enter21(page)}
   last21=new Date().toLocaleTimeString('zh-TW');problem21=''
@@ -3332,15 +3524,15 @@ async function push21(next,bg=false){
  let n=r.寶可夢圖鑑.length,m=r.圖鑑_圖片索引.length
  for(const {id,item,img} of Object.values(editing21)){
  const i=r.寶可夢圖鑑.findIndex(x=>key(x[0])===key(id)),j=r.圖鑑_圖片索引.findIndex(x=>key(x[0])===key(id))
- const fields=item?fields13(item):[],ref=img?'上傳圖-'+crypto.randomUUID():''
- if(img)fields.push(ref)
+ const fields=item?fields13(item).slice(0,10):[]
  dex.push([i<0?++n:i+1,fields])
  const entry=j<0?[id,'','','待配圖']:r.圖鑑_圖片索引[j].slice()
  if(item)entry[1]=item.n
- if(img)entry.splice(3,Infinity,ref,...img.match(/.{1,35000}/g))
+
  if(item||j>=0)idx.push([j<0?++m:j+1,item?entry:[]])
  }
  if(dex.length){changes.寶可夢圖鑑=dex}
+ if(idx.length)changes.圖鑑_圖片索引=idx
  clearTimeout(auto22)
  const sent=tables21(),edits={...editing21},token=admin12.token
  sending8=true;problem21='';status21()
@@ -3354,7 +3546,7 @@ async function push21(next,bg=false){
  remote21=fresh;base21=sent;blocked22=false
  if(JSON.stringify(tables21().頭目)===JSON.stringify(sent.頭目)){sessionStore21.removeItem(bossChanges);if($('#query19'))showChiefs()}
  for(const k of Object.keys(edits))if(editing21[k]===edits[k])delete editing21[k]
- sending8=false;dirty21=false;done22='已同步 '+new Date().toLocaleTimeString('zh-TW')
+ sending8=false;dirty21=false;done22='已入列，待排程確認 '+new Date().toLocaleTimeString('zh-TW')
  if(!bg)dlg.close()
  try{localStorage.removeItem(draftKey21())}catch{}
  track21()
@@ -3369,7 +3561,7 @@ async function change13(i,item,img){
  const prev=db.dex[i],id=(item||prev).id,k=key(id)
  const exists=remote21.rows.寶可夢圖鑑.some(r=>key(r[0])===k)
  if(img&&(!goodImage12(img)||img.length>735000))throw Error('圖檔過大')
- if(item)db.dex[i]={...prev,...item,cloud:true,custom:false,pending:false,img:img||prev?.img,ref13:img?'上傳圖-待同步':prev?.ref13}
+ if(item)db.dex[i]={...prev,...item,cloud:true,custom:false,pending:false,img:img||prev?.img,native14:img?false:!!prev?.native14,ref13:img?'':prev?.ref13}
  else db.dex.splice(i,1)
  if(!item&&!exists&&!sending8)delete editing21[k]
  else editing21[k]={id,item,img:item?(img||editing21[k]?.img||null):null,label:(!item?'刪除':exists?'修改':'新增')+' 圖鑑 · '+id+' '+(item||prev).n}
@@ -3377,25 +3569,26 @@ async function change13(i,item,img){
 }
 function verify12(){return rpc21('check21',admin12?.token||'')}
 function lock12(){
+ if(adminOK()&&rounds26.has(active24)){if(!confirm('結束本輪並將已抽出項目排入同步？'))return;rounds26.delete(active24);track21()}
  if(adminOK()&&(sending8||dirty21))return exit22(lock12)
  clearTimeout(auto22)
  if(edit24&&adminOK()&&!confirm('獎池尚未儲存，仍要鎖定管理？'))return
  edit24=false
 
  if(sending8)return
- track21();if(admin12)rpc21('logout21',admin12.token).catch(()=>{})
+ track21();if(admin12)return clearOwner21()
  clearTimeout(expiry12);admin12=null;verified14=false;access8='';dirty21=false
  dlg.close();if(game)navigation();else refresh21(3)
 }
-function unlock12(){return signIn21()}
-document.querySelector('main').insertAdjacentHTML('afterend','<div id="syncLine21">MDGC 寶可夢宇宙 2.0 · <span id="bar21">載入中…</span></div>')
+function unlock12(done){return signIn21(done)}
+document.querySelector('main').insertAdjacentHTML('afterend','<div id="syncLine21">MDGC 寶可夢宇宙 2.1 · <span id="bar21">載入中…</span></div>')
 
 const labels30=['首頁','對戰準備','團體戰管理','圖鑑管理','頭目管理','對戰紀錄','賽程管理','屬性相剋','團體戰瀏覽','資料下載','扭蛋機','扭蛋機管理','抽選','獎池機率','對戰規則','隊伍管理','訪客紀錄','模擬傷害','貢獻排行']
 let group34=0,mask30=1,elapsed30=0,mark30=document.hidden?null:performance.now(),start30=Date.now()
 function track30(i){if(Number.isInteger(i)&&i>=0&&i<labels30.length)mask30|=1<<i}
 function tick30(){const n=performance.now();if(mark30!==null)elapsed30+=Math.max(0,n-mark30);mark30=document.hidden?null:n}
 document.addEventListener('visibilitychange',tick30)
-addEventListener('pagehide',e=>{tick30();mark30=null;if(!e.persisted&&remote21)summaryV2('visit',{started:start30,seconds:Math.min(86400,Math.floor(elapsed30/1000)),features:mask30})})
+addEventListener('pagehide',e=>{tick30();mark30=null;if(!e.persisted&&remote21)recordVisit21({started:start30,seconds:Math.min(86400,Math.floor(elapsed30/1000)),features:mask30})})
 addEventListener('pageshow',e=>{if(e.persisted)tick30()})
 function drawStats30(data,span=7,offset=0){
  if(!adminOK()||!document.querySelector('#stats30'))return
@@ -3403,10 +3596,10 @@ function drawStats30(data,span=7,offset=0){
  root.innerHTML='<div class="groups34">'+['玩家','管理者','舊版未分類'].map((s,i)=>'<button type="button" aria-pressed="'+(group34===i)+'">'+s+'</button>').join('')+'</div><div class="filter30"><select aria-label="統計期間">'+[1,7,30].map(n=>'<option value="'+n+'" '+(span===n?'selected':'')+'>'+(n===1?'今天':'近 '+n+' 天')+'</option>').join('')+'</select><button id="refresh30">重新整理</button><small>臺灣時間 · '+date(data.now)+'</small></div><div class="metrics30">'+[['進站訪次',rows.length],['平均停留',dur(Math.round(total/(rows.length||1)))],['累計停留',dur(total)]].map(([l,v])=>'<div>'+l+'<strong>'+v+'</strong></div>').join('')+'</div><div class="charts30"><section><b>每日進站訪次</b><div class="bars30">'+days.map((d,i)=>'<div title="'+d+' · '+counts[i]+' 訪次"><small>'+counts[i]+'</small><i style="height:'+Math.round(counts[i]*115/peak)+'px"></i><small>'+d.slice(5).replace('-','/')+'</small></div>').join('')+'</div></section><section><b>功能使用訪次</b><div class="freq30">'+(freq.map(([l,n])=>'<div><span>'+l+'</span><div><i style="width:'+100*n/rows.length+'%"></i></div><b>'+n+'</b></div>').join('')||'<p>尚無其他功能使用紀錄</p>')+'</div></section></div><h3>訪次明細</h3><div style="overflow:auto"><table><thead><tr><th>進站時間</th><th>前景停留</th><th>使用功能</th></tr></thead><tbody>'+rows.slice(offset*10,offset*10+10).map(r=>'<tr><td>'+date(r[0])+'</td><td>'+dur(r[2])+'</td><td>'+labels30.filter((l,i)=>r[3]&(1<<i)).join('、')+'</td></tr>').join('')+'</tbody></table></div><div class="filter30"><button id="back30" '+(!offset?'disabled':'')+'>上一頁</button>'+(offset+1)+' / '+pages+'<button id="next30" '+(offset+1>=pages?'disabled':'')+'>下一頁</button></div><small>重新載入算新訪次。驗證成功的整次瀏覽歸入管理者，舊版未記錄身分。同一訪次每項功能只計一次。每 30 秒回報前景時間，關閉時可能少計。三類合計顯示近 30 天內最新 1,000 筆。</small>'
  root.querySelectorAll('.groups34 button').forEach((b,i)=>b.onclick=()=>{group34=i;drawStats30(data,span)});const bars=root.querySelector('.bars30');bars.scrollLeft=bars.scrollWidth;root.querySelector('select').onchange=e=>drawStats30(data,+e.target.value);$('#back30').onclick=()=>drawStats30(data,span,offset-1);$('#next30').onclick=()=>drawStats30(data,span,offset+1);$('#refresh30').onclick=()=>stats30(span)
 }
-async function stats30(span=7){if(!adminOK())return;$('#menu7').open=false;track30(16);const token=admin12.token;if(!$('#stats30'))pop('訪客紀錄','<div id="stats30"></div>');const root=$('#stats30');root.textContent='正在整理訪次…';try{await send30();const data=await rpc21('visits30',token);if(adminOK()&&admin12.token===token&&root.isConnected)drawStats30(data,span)}catch{root.textContent='無法讀取，請重新登入管理帳戶後再試。'}}
+async function stats30(span=7){if(!adminOK())return;$('#menu7').open=false;track30(16);const token=admin12.token;if(!$('#stats30'))pop('訪客紀錄','<div id="stats30"></div>');const root=$('#stats30');root.textContent='正在整理訪次…';try{const data=await rpc21('visits30',token);if(adminOK()&&admin12.token===token&&root.isConnected)drawStats30(data,span)}catch{root.textContent='無法讀取，請重新登入管理帳戶後再試。'}}
 
 addEventListener('beforeunload',e=>{track21();if(edit24||pairing23||dirty21||sending8){e.preventDefault();e.returnValue=''}})
 addEventListener('input',e=>{if(e.target?.closest?.('.points14'))markDirty()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)track21()})
-startV2()
+showSky21();startV2().finally(()=>endSky21(!!remote21&&!problem21))
 </script></html>
